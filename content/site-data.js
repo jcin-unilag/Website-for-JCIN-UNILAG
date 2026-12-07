@@ -51,7 +51,7 @@ window.SITE = {
   menuPhotos: {
     whoWeAre: "assets/photos/menu-who-we-are.jpg", legacy: "assets/photos/menu-legacy.jpg",
     leadership: "assets/photos/menu-leadership.jpg", impact: "assets/photos/menu-impact.jpg",
-    individual: "", business: "", community: "assets/photos/menu-community.jpg", international: "", events: "assets/photos/menu-events.jpg"
+    individual: "assets/photos/menu-individual.jpg", business: "", community: "assets/photos/menu-community.jpg", international: "", events: "assets/photos/menu-events.jpg"
   },
 
   /* ---------- FORMS ----------
@@ -127,7 +127,10 @@ window.SITE = {
     { name: "Flo Haven Initiative", logo: "assets/partners/flo-haven.png", url: "" },
     { name: "Cysters", logo: "assets/partners/cysters.png", url: "" },
     { name: "The Cardio Health", logo: "assets/partners/cardio-health.png", url: "" },
-    { name: "ICHAD UNILAG", logo: "assets/partners/ichad.png", url: "" }
+    { name: "ICHAD UNILAG", logo: "assets/partners/ichad.png", url: "" },
+    { name: "234Project Foundation", logo: "assets/partners/234project.png", url: "" },
+    { name: "Rotaract Club of Lagos", logo: "assets/partners/rotaract-lagos.png", url: "" },
+    { name: "Zannytecture Recycling Company Limited", logo: "assets/partners/zannytecture.png", url: "" }
   ],
 
   /* ---------- LEADERSHIP (Leadership page) ----------
@@ -259,7 +262,7 @@ window.SITE = {
     { year: "2025/26", date: "Nov 2025 – Feb 2026", name: "Educate A Child", category: "Education",
       summary: "Five weeks of free tutoring in 22 subjects at Bright Achievers Academy, Bariga, an outreach day with mentorship sessions, and a bookshelf of 300+ books left at the school. The team also trained the students for a debate competition, which they went on to win.",
       stat: "516+", statLabel: "students reached",
-      chairs: "Temiloluwa Oluwatimilehin and Princess Ellis (Outreach); Shulamite Tohabru and Jessica Ezeoke (Tutoring)", photo: "" },
+      chairs: "Temiloluwa Oluwatimilehin and Princess Ellis (Outreach); Shulamite Tohabru and Jessica Ezeoke (Tutoring)", photo: "assets/projects/educate-a-child.jpg" },
     { year: "2025/26", date: "May 2026", name: "Clean the Community", category: "Community",
       summary: "Our first environmental project, themed Zero Waste. Environmental talks for students at CMS Grammar School, Bariga, 15 waste and recycling bins donated, and a clean-up of Bariga Marketplace.",
       stat: "500+", statLabel: "students · 15 bins donated",
@@ -271,15 +274,15 @@ window.SITE = {
     { year: "2025/26", date: "June 2026", name: "Blood and Wellness Drive", category: "Health",
       summary: "Redesigned from a blood drive into a wellness day: free health screenings, talks on youth health and stress, blood donation awareness, and first aid and hands-only CPR training.",
       stat: "135", statLabel: "participants · 95 screened",
-      chairs: "Korede Favour, Samuel Okoh and Olayanju Oluwabusayo", photo: "" },
+      chairs: "Korede Favour, Samuel Okoh and Olayanju Oluwabusayo", photo: "assets/projects/blood-and-wellness-drive.jpg" },
     { year: "2025/26", date: "June 2026", name: "Mental Health Awareness", category: "Health",
       summary: "A webinar on Prioritising Mental Wellbeing in Academic Spaces, covering academic pressure, burnout and coping, with an anonymous question box so students could ask freely.",
       stat: "2", statLabel: "expert speakers",
-      chairs: "Mercy Ajayi", photo: "" },
+      chairs: "Mercy Ajayi", photo: "assets/projects/mental-health-awareness.jpg" },
     { year: "2025/26", date: "June 2026", name: "Public Speaking & Spelling Bee", category: "Education",
       summary: "We wrote the rules, scoring, topics and word list, sourced the judges and ran scoring and timekeeping for a campus public speaking competition and spelling bee.",
       stat: "25", statLabel: "competitors · 100+ audience",
-      chairs: "", photo: "" },
+      chairs: "", photo: "assets/projects/public-speaking-spelling-bee.jpg" },
     { year: "2025/26", date: "Dec 2025", name: "Matriculation Awareness", category: "Community",
       summary: "Members and volunteers welcomed new students across campus during matriculation, introducing them to JCIN UNILAG one conversation at a time.",
       stat: "", statLabel: "",
@@ -295,11 +298,11 @@ window.SITE = {
     { year: "2025/26", date: "June 2026", name: "Sports Day", category: "Membership & Experience",
       summary: "An inter-organisation sports day with three invited student organisations: football, basketball, track races and indoor games. Our teams won male football, female football and basketball.",
       stat: "3/3", statLabel: "team titles won",
-      chairs: "Bisi and Isaac", photo: "" },
+      chairs: "Bisi and Isaac", photo: "assets/projects/sports-day.jpg" },
     { year: "2025/26", date: "Feb 2026", name: "Programs & Projects Team Hangout", category: "Membership & Experience",
       summary: "Gather and Groove: a day of games and bonding at Lagoon Front for the Programs & Projects team.",
       stat: "26", statLabel: "members",
-      chairs: "Giwa Taiwo Hameedah and Simisola Maymunah", photo: "" }
+      chairs: "Giwa Taiwo Hameedah and Simisola Maymunah", photo: "assets/projects/team-hangout.jpg" }
   ],
 
   /* This year's planned projects (from the 2026/27 plans of action). */
