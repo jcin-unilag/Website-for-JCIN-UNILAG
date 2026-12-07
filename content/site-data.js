@@ -58,8 +58,8 @@ window.SITE = {
      Paste the Formspree (or similar) endpoint for each form.
      Until these are filled in, the forms show a "not connected yet" note. */
   forms: {
-    partner: "",                                 // goes to Sponsorship & Partnership
-    contact: ""                                  // goes to the Secretariat
+    partner: "https://formspree.io/f/xbgylddo",                                 // goes to Sponsorship & Partnership
+    contact: "https://formspree.io/f/xyejzkko"                                  // goes to the Secretariat
   },
 
   /* ---------- RECRUITMENT (Join page) ---------- */
