@@ -231,7 +231,9 @@
       var list = S.pastPresidents || [];
       if (!list.length) return '<p style="color:var(--grey)">List ' + TBC + "</p>";
       return list.map(function (p) {
-        return '<div class="pp"><div class="pp-year">' + val(p.year) + "</div><div><b>" + esc(p.name) + "</b>" +
+        var face = p.photo ? '<img class="pp-photo" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">'
+                           : '<div class="pp-photo hs-empty" aria-hidden="true">' + initials(p.name) + "</div>";
+        return '<div class="pp">' + face + '<div><div class="pp-year">' + val(p.year) + "</div><b>" + esc(p.name) + "</b>" +
           (p.theme ? "<span>“" + esc(p.theme) + "”</span>" : "") + "</div></div>";
       }).join("");
     },

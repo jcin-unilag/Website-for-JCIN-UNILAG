@@ -150,27 +150,27 @@ window.SITE = {
       people: [
         // Executive
         { id: "president", name: "Abdulbasit Oluwatobi Bello", title: "President", photo: "assets/board/2026/president.jpg", linkedin: "" },
-        { id: "ipp", name: "Ibukunoluwa David-Oluwole", title: "Immediate Past President", photo: "", linkedin: "" },
+        { id: "ipp", name: "Ibukunoluwa David-Oluwole", title: "Immediate Past President", photo: "assets/board/2026/ipp.jpg", linkedin: "" },
         { id: "evp", name: "AbdulMalik Omodolapo Atiku", title: "Executive Vice President", photo: "assets/board/2026/evp.jpg", linkedin: "" },
         { id: "vp-ib", name: "Oluwatoyin Esther Adewale", title: "Vice President (Individual and Business)", photo: "assets/board/2026/vp-ib.jpg", linkedin: "" },
-        { id: "vp-ic", name: "Simisola Naomi Babatunde", title: "Vice President (International and Community)", photo: "", linkedin: "" },
+        { id: "vp-ic", name: "Simisola Naomi Babatunde", title: "Vice President (International and Community)", photo: "assets/board/2026/vp-ic.jpg", linkedin: "" },
         { id: "glc", name: "Jesujuwon Gabriel Fasina", title: "General Legal Counsel", photo: "assets/board/2026/glc.jpg", linkedin: "" },
         { id: "gs", name: "Blessing Alere", title: "General Secretary", photo: "assets/board/2026/gs.jpg", linkedin: "" },
         { id: "treasurer", name: "Hadeezah Munirudeen", title: "Treasurer", photo: "assets/board/2026/treasurer.jpg", linkedin: "" },
         // Directors, chairs and officers
         { id: "special-duties", name: "Elizabeth Molade", title: "Director of Special Duties", photo: "assets/board/2026/special-duties.jpg", linkedin: "" },
         { id: "alumni", name: "Fatimah Aderinale", title: "Director of Alumni Affairs", photo: "assets/board/2026/alumni.jpg", linkedin: "" },
-        { id: "anniv", name: "Felicia Kofoworola Arogundade", title: "Chairman, Anniversary and Convention Committee", photo: "assets/board/2026/anniv.jpg", linkedin: "" },
         { id: "ags", name: "Glory Ajao", title: "Assistant General Secretary", photo: "assets/board/2026/ags.jpg", linkedin: "" },
         { id: "ea", name: "Oluwadamilola Farinde", title: "Executive Assistant to the President", photo: "assets/board/2026/ea.jpg", linkedin: "" },
         { id: "ad", name: "Precious Adeeyo", title: "Director of Awards and Documentation", photo: "assets/board/2026/ad.jpg", linkedin: "" },
         { id: "pp1", name: "Emmanuella Emordi", title: "Director of Programs and Projects 1", photo: "assets/board/2026/pp1.jpg", linkedin: "" },
         { id: "pp2", name: "Roheematulah Hamzah", title: "Director of Programs and Projects 2", photo: "assets/board/2026/pp2.jpg", linkedin: "" },
         { id: "sp", name: "Ibraheem Adejumo", title: "Director of Sponsorship and Partnership", photo: "assets/board/2026/sp.jpg", linkedin: "" },
-        { id: "sports", name: "Jonathan Odunlade", title: "Chairman, Sport Committee", photo: "assets/board/2026/sports.jpg", linkedin: "" },
         { id: "mc1", name: "Fathia Ayinde", title: "Director of Media and Communications 1", photo: "assets/board/2026/mc1.jpg", linkedin: "" },
         { id: "mc2", name: "Joshua Simeon-Popoola", title: "Director of Media and Communications 2", photo: "assets/board/2026/mc2.jpg", linkedin: "" },
         { id: "eic", name: "Temiloluwa Ogunrinbokun", title: "Editor-In-Chief", photo: "assets/board/2026/eic.jpg", linkedin: "" },
+        { id: "anniv", name: "Felicia Kofoworola Arogundade", title: "Chairman, Anniversary and Convention Committee", photo: "assets/board/2026/anniv.jpg", linkedin: "" },
+        { id: "sports", name: "Jonathan Odunlade", title: "Chairman, Sport Committee", photo: "assets/board/2026/sports.jpg", linkedin: "" },
         { id: "welfare", name: "Victoria Bassey", title: "Director of Welfare", photo: "assets/board/2026/welfare.jpg", linkedin: "" },
         { id: "mg1", name: "Munachi Ezeani", title: "Director of Membership and Growth 1", photo: "assets/board/2026/mg1.jpg", linkedin: "" },
         { id: "mg2", name: "Fred Ezeji", title: "Director of Membership and Growth 2", photo: "assets/board/2026/mg2.jpg", linkedin: "" },
@@ -314,8 +314,8 @@ window.SITE = {
   /* ---------- PAST PRESIDENTS (Leadership page) ----------
      Newest first. Alumni Affairs to complete the full list. */
   pastPresidents: [
-    { name: "Ibukunoluwa David-Oluwole", year: "2025/26", theme: "" },
-    { name: "Isaac Temitope Ajenifuja", year: "2024/25", theme: "" },
+    { name: "Ibukunoluwa David-Oluwole", year: "2025/26", theme: "", photo: "assets/past/ibukunoluwa-david-oluwole.jpg" },
+    { name: "Isaac Temitope Ajenifuja", year: "2024/25", theme: "", photo: "assets/past/isaac-ajenifuja.jpg" },
     { name: "Baiyewunmi Olalekan", year: "2014", theme: "" }
   ],
 
