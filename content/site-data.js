@@ -21,7 +21,7 @@ window.SITE = {
   /* ---------- PROTOTYPE BANNER ----------
      The thin black strip at the top of every page.
      Change true to false on launch day to remove it everywhere. */
-  showPrototypeBanner: true,
+  showPrototypeBanner: false,
 
   /* ---------- CONTACT & LINKS ---------- */
   contact: {
@@ -51,7 +51,7 @@ window.SITE = {
   menuPhotos: {
     whoWeAre: "assets/photos/menu-who-we-are.jpg", legacy: "assets/photos/menu-legacy.jpg",
     leadership: "assets/photos/menu-leadership.jpg", impact: "assets/photos/menu-impact.jpg",
-    individual: "", business: "", community: "", international: "", events: ""
+    individual: "", business: "", community: "assets/photos/menu-community.jpg", international: "", events: "assets/photos/menu-events.jpg"
   },
 
   /* ---------- FORMS ----------
@@ -65,9 +65,10 @@ window.SITE = {
   /* ---------- RECRUITMENT (Join page) ---------- */
   recruitment: {
     isOpen: true,                                // true = show "Apply now"; false = show "Opens soon"
-    window: "",                                  // e.g. "1 – 20 December 2026"
-    inductionDate: "",                           // e.g. "Saturday, 13 December 2026"
-    dues: ""                                     // membership dues, e.g. "₦5,000 per year"
+    window: "First batch open now",               // e.g. "1 – 20 December 2026"
+    inductionDate: "Thursday, 17 December 2026", // e.g. "Saturday, 13 December 2026"
+    nextWindow: "around March 2027",             // when the next batch opens
+    dues: "shared during recruitment"           // membership dues, e.g. "₦5,000 per year"
   },
 
   /* ---------- HEADLINE NUMBERS (Home page) ----------
@@ -85,9 +86,9 @@ window.SITE = {
   events: [
     {
       title: "Induction of New Members",
-      date: "December 2026",
-      dateConfirmed: false,
-      description: "New members take the oath and officially join JCIN UNILAG.",
+      date: "Thursday, 17 December 2026",
+      dateConfirmed: true,
+      description: "Our first batch of new members for 2026/27 take the oath and officially join JCIN UNILAG.",
       image: "",
       button: { label: "Join to attend", url: "join.html" },
       tone: "teal"
@@ -159,14 +160,14 @@ window.SITE = {
         // Directors, chairs and officers
         { id: "special-duties", name: "Elizabeth Molade", title: "Director of Special Duties", photo: "assets/board/2026/special-duties.jpg", linkedin: "" },
         { id: "alumni", name: "Fatimah Aderinale", title: "Director of Alumni Affairs", photo: "assets/board/2026/alumni.jpg", linkedin: "" },
-        { id: "anniv", name: "Felicia Kofoworola Arogundade", title: "Chairman, Anniversary and Convention Committee", photo: "", linkedin: "" },
+        { id: "anniv", name: "Felicia Kofoworola Arogundade", title: "Chairman, Anniversary and Convention Committee", photo: "assets/board/2026/anniv.jpg", linkedin: "" },
         { id: "ags", name: "Glory Ajao", title: "Assistant General Secretary", photo: "assets/board/2026/ags.jpg", linkedin: "" },
         { id: "ea", name: "Oluwadamilola Farinde", title: "Executive Assistant to the President", photo: "assets/board/2026/ea.jpg", linkedin: "" },
         { id: "ad", name: "Precious Adeeyo", title: "Director of Awards and Documentation", photo: "assets/board/2026/ad.jpg", linkedin: "" },
         { id: "pp1", name: "Emmanuella Emordi", title: "Director of Programs and Projects 1", photo: "assets/board/2026/pp1.jpg", linkedin: "" },
         { id: "pp2", name: "Roheematulah Hamzah", title: "Director of Programs and Projects 2", photo: "assets/board/2026/pp2.jpg", linkedin: "" },
         { id: "sp", name: "Ibraheem Adejumo", title: "Director of Sponsorship and Partnership", photo: "assets/board/2026/sp.jpg", linkedin: "" },
-        { id: "sports", name: "Jonathan Odunlade", title: "Chairman, Sport Committee", photo: "", linkedin: "" },
+        { id: "sports", name: "Jonathan Odunlade", title: "Chairman, Sport Committee", photo: "assets/board/2026/sports.jpg", linkedin: "" },
         { id: "mc1", name: "Fathia Ayinde", title: "Director of Media and Communications 1", photo: "assets/board/2026/mc1.jpg", linkedin: "" },
         { id: "mc2", name: "Joshua Simeon-Popoola", title: "Director of Media and Communications 2", photo: "assets/board/2026/mc2.jpg", linkedin: "" },
         { id: "eic", name: "Temiloluwa Ogunrinbokun", title: "Editor-In-Chief", photo: "assets/board/2026/eic.jpg", linkedin: "" },
@@ -262,11 +263,11 @@ window.SITE = {
     { year: "2025/26", date: "May 2026", name: "Clean the Community", category: "Community",
       summary: "Our first environmental project, themed Zero Waste. Environmental talks for students at CMS Grammar School, Bariga, 15 waste and recycling bins donated, and a clean-up of Bariga Marketplace.",
       stat: "500+", statLabel: "students · 15 bins donated",
-      chairs: "Akinremi Oluwajuwonlo Daniel and Molade Elizabeth Omolara", photo: "" },
+      chairs: "Akinremi Oluwajuwonlo Daniel and Molade Elizabeth Omolara", photo: "assets/projects/clean-the-community.jpg" },
     { year: "2025/26", date: "June 2026", name: "Her Cycle, Her Health", category: "Health",
       summary: "Menstrual health education for girls and boys at Akoka Junior Secondary School. Over 300 girls received sanitary pads and flow trackers, and the school now has a Pad Bank stocked with 200 pads.",
       stat: "335", statLabel: "students reached",
-      chairs: "Olayele Rachael and Dada Oretoluwafunmi", photo: "" },
+      chairs: "Olayele Rachael and Dada Oretoluwafunmi", photo: "assets/projects/her-cycle-her-health.jpg" },
     { year: "2025/26", date: "June 2026", name: "Blood and Wellness Drive", category: "Health",
       summary: "Redesigned from a blood drive into a wellness day: free health screenings, talks on youth health and stress, blood donation awareness, and first aid and hands-only CPR training.",
       stat: "135", statLabel: "participants · 95 screened",

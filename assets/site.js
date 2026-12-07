@@ -10,11 +10,12 @@
     });
   }
   var TBC = '<span class="tbc">TBC</span>';
+  var LIVE = !S.showPrototypeBanner;   // public site: hide unfinished bits
   function val(x) { return x ? esc(x) : TBC; }
   function linkOr(url, label, cls) {
     return url
       ? '<a href="' + esc(url) + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(label) + "</a>"
-      : esc(label) + " " + TBC;
+      : (LIVE ? "" : esc(label) + " " + TBC);
   }
 
   /* ---------- Prototype banner (switch in content/site-data.js) ---------- */
@@ -23,6 +24,9 @@
     pb.className = "proto";
     pb.innerHTML = 'Website preview · <b>Yellow "TBC" tags</b> mark content we\'re still waiting on';
     document.body.insertBefore(pb, document.body.firstChild);
+  } else {
+    // Live site: hide the yellow "TBC" tags that mark missing content
+    document.documentElement.classList.add("live");
   }
 
   /* ---------- Header ---------- */
@@ -139,12 +143,14 @@
       return (S.events || []).map(function (e) {
         var img = e.image
           ? '<div class="ph photo" style="background:url(' + esc(e.image) + ') center/cover"></div>'
-          : '<div class="ph ' + (tones[e.tone] || "") + '"><small>Photo: ' + esc(e.title) + "</small></div>";
-        var date = (e.date ? esc(e.date) : "Date") + (e.dateConfirmed ? "" : " · " + TBC);
+          : '<div class="ph ' + (tones[e.tone] || "") + '">' + (LIVE ? "" : "<small>Photo: " + esc(e.title) + "</small>") + "</div>";
+        var date = LIVE
+          ? (e.date ? esc(e.date) + (e.dateConfirmed ? "" : " (to be confirmed)") : "Date to be announced")
+          : (e.date ? esc(e.date) : "Date") + (e.dateConfirmed ? "" : " · " + TBC);
         var b = e.button || {};
         var button = b.url
           ? '<a href="' + esc(b.url) + '" class="btn btn-blue">' + esc(b.label) + "</a>"
-          : '<span class="btn btn-blue" style="opacity:.55;cursor:default">' + esc(b.label || "Details") + "</span>";
+          : (LIVE ? "" : '<span class="btn btn-blue" style="opacity:.55;cursor:default">' + esc(b.label || "Details") + "</span>");
         return '<article class="ev">' + img + '<div class="body"><div class="date">' + date + "</div><h3>" + esc(e.title) +
           "</h3><p>" + esc(e.description) + "</p>" + button + "</div></article>";
       }).join("");
@@ -152,6 +158,7 @@
     testimonials: function () {
       var t = S.testimonials || [];
       if (!t.length) {
+        if (LIVE) return "";
         t = [
           { quote: "A short quote from a member about what JCI changed for them goes here.", name: "Member name", detail: "Department · Year joined" },
           { quote: "A second member on the project they led, and the skill they gained from it.", name: "Member name", detail: "Department · Year joined" },
@@ -164,7 +171,7 @@
       }).join("");
     },
     testimonialsNote: function () {
-      return (S.testimonials || []).length ? "" : '<p>Testimonials ' + TBC + " from Membership &amp; Growth. These are sample layouts only.</p>";
+      return ((S.testimonials || []).length || LIVE) ? "" : '<p>Testimonials ' + TBC + " from Membership &amp; Growth. These are sample layouts only.</p>";
     },
     partners: function () {
       var p = S.partners || [];
@@ -183,6 +190,7 @@
     },
     milestones: function () {
       var m = S.milestones || [];
+      if (!m.length && LIVE) return "";
       if (!m.length) return '<div class="item"><b>Founded ' + val(S.foundedYear) + '</b><span>Milestones from our history ' + TBC + "</span></div>";
       return m.map(function (x) { return '<div class="item"><b>' + esc(x.year) + "</b><span>" + esc(x.text) + "</span></div>"; }).join("");
     },
@@ -191,22 +199,23 @@
     impactReport: function () {
       var u = (S.links || {}).impactReport;
       return u ? '<a href="' + esc(u) + '" class="link">Read the ' + esc(S.statsYear) + " Impact Report →</a>"
-               : '<span class="link">Read the ' + esc(S.statsYear) + " Impact Report →</span> " + TBC;
+               : (LIVE ? "" : '<span class="link">Read the ' + esc(S.statsYear) + " Impact Report →</span> " + TBC);
     },
     recruitWindow: function () { return val((S.recruitment || {}).window); },
     inductionDate: function () { return val((S.recruitment || {}).inductionDate); },
+    nextWindow: function () { return val((S.recruitment || {}).nextWindow); },
     dues: function () { return val((S.recruitment || {}).dues); },
     applyButton: function () {
       var r = S.recruitment || {}, u = (S.links || {}).application;
       if (!r.isOpen) return '<span class="btn btn-white" style="opacity:.7;cursor:default">Recruitment opens soon</span>';
       return u ? '<a href="' + esc(u) + '" class="btn btn-white">Apply to join</a>'
-               : '<span class="btn btn-white" style="cursor:default">Apply to join</span><span style="font-size:14px;color:#E7F6FD">Application link ' + TBC + "</span>";
+               : '<a href="contact.html?topic=membership" class="btn btn-white">Register your interest</a>';
     },
     applyButtonBlue: function () {
       var r = S.recruitment || {}, u = (S.links || {}).application;
       if (!r.isOpen) return '<span class="btn btn-blue" style="opacity:.6;cursor:default">Recruitment opens soon</span>';
       return u ? '<a href="' + esc(u) + '" class="btn btn-blue">Apply now</a>'
-               : '<span class="btn btn-blue" style="cursor:default">Apply now</span> <span style="font-size:14px;color:#BEBBD3">Link ' + TBC + "</span>";
+               : '<a href="contact.html?topic=membership" class="btn btn-blue">Register your interest</a>';
     },
     email: function () {
       var e = (S.contact || {}).email;
@@ -227,13 +236,24 @@
       }).join("");
     },
     socialsList: function () {
-      return (S.socials || []).map(function (s) { return linkOr(s.url, s.name); }).join(" &nbsp;·&nbsp; ");
+      return (S.socials || []).map(function (s) { return linkOr(s.url, s.name); }).filter(Boolean).join(" &nbsp;·&nbsp; ");
     }
   };
   document.querySelectorAll("[data-render]").forEach(function (el) {
     var fn = R[el.getAttribute("data-render")];
     if (fn) el.innerHTML = fn();
   });
+  // Live site: drop blocks whose content hasn't come in yet
+  if (LIVE) {
+    if (!(S.milestones || []).length) document.querySelectorAll('[data-render="milestones"]').forEach(function (el) { el.parentNode.remove(); });
+    if (!S.foundedYear) document.querySelectorAll('[data-render="founded"]').forEach(function (el) { el.parentNode.remove(); });
+  }
+  // Live site with no testimonials yet: drop those sections entirely
+  if (LIVE && !(S.testimonials || []).length) {
+    document.querySelectorAll('[data-render="testimonials"]').forEach(function (el) {
+      var sec = el.closest("section"); if (sec) sec.remove();
+    });
+  }
 
 
   /* ---------- Leadership page (tabs by board year) ---------- */
@@ -305,7 +325,7 @@
               (team.length ? team.map(function (t) {
                 var o2 = typeof t === "string" ? { name: t, role: "Member" } : t;
                 return '<div class="ucard' + (o2.label ? " lead" : "") + '">' + avatar(o2, "sm") + "<div>" + (o2.label ? '<span class="mini-label">' + esc(o2.label) + "</span>" : "") + "<b>" + esc(o2.name) + "</b><em>" + esc(o2.role || "Member") + "</em></div></div>";
-              }).join("") : (u.solo ? "" : '<div class="ucard ghost">Team members ' + TBC + "</div>")) +
+              }).join("") : ((u.solo || LIVE) ? "" : '<div class="ucard ghost">Team members ' + TBC + "</div>")) +
             "</div></div>";
         }).join("") +
       "</div>";
@@ -345,7 +365,7 @@
       projGrid.innerHTML = list.map(function (p) {
         var img = p.photo
           ? '<div class="pc-img" style="background-image:url(' + esc(p.photo) + ')"></div>'
-          : '<div class="pc-img pc-empty" style="--c:' + (catColor[p.category] || "var(--blue)") + '"><span>Photos ' + TBC + "</span></div>";
+          : '<div class="pc-img pc-empty" style="--c:' + (catColor[p.category] || "var(--blue)") + '">' + (LIVE ? "" : "<span>Photos " + TBC + "</span>") + "</div>";
         return '<article class="pc">' + img + '<div class="pc-body"><div class="pc-meta"><span class="pc-cat" style="--c:' + (catColor[p.category] || "var(--blue)") + '">' + esc(p.category) + "</span><span>" + esc(p.date || p.year) + "</span></div>" +
           "<h3>" + esc(p.name) + "</h3><p>" + esc(p.summary) + "</p>" +
           (p.stat ? '<div class="pc-stat"><b>' + esc(p.stat) + "</b><span>" + esc(p.statLabel) + "</span></div>" : "") +
@@ -398,4 +418,14 @@
         .then(function () { btn.disabled = false; });
     });
   });
+
+  /* ---------- Contact form: prefill when coming from the Join page ---------- */
+  if (/[?&]topic=membership/.test(location.search)) {
+    var subj = document.querySelector('form [name="subject"]');
+    if (subj && !subj.value) subj.value = "I'd like to join JCIN UNILAG";
+    var who = document.querySelector('form [name="who"]');
+    if (who) who.value = "UNILAG student";
+    var msg = document.querySelector('form [name="message"]');
+    if (msg && !msg.value) msg.placeholder = "Your name, faculty, department and level, and what you'd like to get involved in.";
+  }
 })();

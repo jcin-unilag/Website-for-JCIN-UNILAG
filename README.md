@@ -49,3 +49,18 @@ assets/                ← logos, ripple graphic, photos
 - At handover, add the incoming EVP as an organisation Owner, then remove the outgoing one. Record logins in the handover note.
 
 Brand rules follow the JCI Brand Guidelines v1.2 (Nov 2025).
+
+## Live mode vs preview mode
+
+`showPrototypeBanner` in `content/site-data.js` switches between the two:
+
+- `true` (preview): a strip at the top of every page, and yellow "TBC" tags wherever content is missing.
+- `false` (live, the current setting): no strip, and anything still missing is hidden instead of flagged.
+  Empty testimonials, history milestones, photo captions, unlinked buttons and social links simply don't show.
+
+To see what's still missing, set it back to `true` for a moment, or search `site-data.js` for `""`.
+
+## Visitor stats
+
+Every page loads Vercel Web Analytics. The numbers appear under the project's **Analytics** tab on vercel.com
+once it is switched on there.
