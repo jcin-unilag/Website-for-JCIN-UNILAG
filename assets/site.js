@@ -37,7 +37,7 @@
       { t: "Who We Are", img: "whoWeAre", links: [["Mission and Vision", "about.html#mission"], ["Our Creed", "about.html#creed"], ["Our Purposes", "about.html#purposes"]] },
       { t: "Legacy", img: "legacy", links: [["Our History", "about.html#history"], ["Past Presidents", "leadership.html#past-presidents"], ["40th Anniversary", "index.html#anniversary"]] },
       { t: "Leadership", img: "leadership", links: [["Board of Directors", "leadership.html#board"], ["Organisational Structure", "leadership.html#structure"]] },
-      { t: "Our Impact", img: "impact", links: [["Projects & Impact", "projects.html"], ["Member Stories", "join.html#stories"]] }
+      { t: "Our Impact", img: "impact", links: [["Impact Report 2025/26", "impact-report.html"], ["Projects & Impact", "projects.html"], ["Member Stories", "join.html#stories"]] }
     ]],
     ["projects", "What We Do", "projects.html", [
       { t: "Individual Development", img: "individual", links: [["Trainings & Mentorship", "about.html#areas"]] },
@@ -51,7 +51,7 @@
     ["events", "News & Events", "events.html"],
     ["contact", "Contact", "contact.html"]
   ];
-  var sectionOf = { leadership: "about", events: "events" };
+  var sectionOf = { leadership: "about", impact: "about", events: "events" };
   var header = document.getElementById("site-header");
   if (header) {
     header.innerHTML =
@@ -91,7 +91,7 @@
       '<div><img class="flogo" src="assets/logo-inverted.png" alt="JCI Nigeria UNILAG">' +
       '<p style="max-width:300px">The University of Lagos local organisation of JCI Nigeria. Developing leaders for a changing world.</p></div>' +
       '<div><h4>Explore</h4><ul>' +
-      [["About", "about.html"], ["Leadership", "leadership.html"], ["Projects", "projects.html"], ["Events", "events.html"], ["Join", "join.html"], ["Partners", "partner.html"], ["Contact", "contact.html"]]
+      [["About", "about.html"], ["Leadership", "leadership.html"], ["Projects", "projects.html"], ["Impact Report", "impact-report.html"], ["Events", "events.html"], ["Join", "join.html"], ["Partners", "partner.html"], ["Contact", "contact.html"]]
         .map(function (n) { return '<li><a href="' + n[1] + '">' + n[0] + "</a></li>"; }).join("") +
       "</ul></div>" +
       "<div><h4>Contact</h4><ul>" +
@@ -197,9 +197,7 @@
     founded: function () { return val(S.foundedYear); },
     statsYear: function () { return esc(S.statsYear || ""); },
     impactReport: function () {
-      var u = (S.links || {}).impactReport;
-      return u ? '<a href="' + esc(u) + '" class="link">Read the ' + esc(S.statsYear) + " Impact Report →</a>"
-               : (LIVE ? "" : '<span class="link">Read the ' + esc(S.statsYear) + " Impact Report →</span> " + TBC);
+      return '<a href="impact-report.html" class="link">Read the ' + esc(S.statsYear) + " Impact Report →</a>";
     },
     recruitWindow: function () { return val((S.recruitment || {}).window); },
     inductionDate: function () { return val((S.recruitment || {}).inductionDate); },

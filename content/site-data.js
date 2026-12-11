@@ -41,7 +41,7 @@ window.SITE = {
   links: {
     jci: "https://jci.cc/",
     jciNigeria: "",                              // JCI Nigeria website
-    impactReport: "",                            // link to the 2025/26 Impact Report (PDF or Drive)
+    impactReport: "",                            // link to the full designed 2025/26 Impact Report (PDF or flipbook); shows "Read the full report" on impact-report.html
     application: ""                              // Google Form for membership applications
   },
 
