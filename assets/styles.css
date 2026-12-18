@@ -562,6 +562,22 @@ img.hs.xl{border-radius:24px}
 .ir-report-panel{background:var(--blue-10);border-radius:var(--radius);padding:44px 24px;display:flex;flex-direction:column;align-items:center;gap:24px}
 .ir-cover{width:min(360px,80vw);height:auto;box-shadow:0 18px 40px rgba(19,15,45,.18);border-radius:4px}
 .ir-soon{color:var(--grey);font-size:16px;text-align:center;max-width:460px}
+.ir-book-note{max-width:640px;color:var(--grey);font-size:16px;margin:-8px 0 24px}
+#ebook{scroll-margin-top:84px}
+.ir-book-wrap{width:100%;max-width:940px;margin:0 auto}
+.ir-book{margin:0 auto}
+.ir-book .page{background:#fff;overflow:hidden}
+.ir-book .page img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.ir-book:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+.ir-book.ir-book-static{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ir-book.ir-book-static .page{box-shadow:0 6px 18px rgba(19,15,45,.12)}
+.ir-book-controls{display:flex;align-items:center;justify-content:center;gap:16px}
+.ir-book-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(19,15,45,.2);background:#fff;color:var(--black,#130F2D);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ir-book-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ir-book-count{min-width:150px;text-align:center;font-size:15px;font-weight:600}
+.ir-book-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ir-btn-outline{background:transparent;border:1.5px solid var(--blue);color:var(--blue)}
+.ir-btn-outline:hover{background:var(--blue);color:#fff}
 
 .ir-opener{background:var(--black);color:#fff;padding:80px 0 56px}
 .ir-opener .eyebrow{color:var(--teal)}

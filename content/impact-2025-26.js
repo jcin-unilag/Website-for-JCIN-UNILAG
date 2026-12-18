@@ -20,8 +20,18 @@ window.IMPACT = {
   title: "2025/26 Impact Report",
   intro: "Our 2025/26 year in one place: twelve projects planned, funded and delivered by members, from free tutoring and a school Pad Bank to a marketplace clean-up and a campus-wide welcome for new students. Everything here comes from the reports our project teams wrote.",
 
-  // Report cover shown in "Read the report" (A4 portrait image)
+  // Report cover (A4 portrait image), used where the flipbook can't show
   cover: "assets/report/impact-report-2025-26-cover.jpg",
+
+  // The designed report as a page-turning flipbook (public edition: no naira amounts).
+  // Page images: assets/report/2025-26/page-01.jpg … page-24.jpg. Replace them and the PDF together.
+  ebook: {
+    pages: 24,
+    path: "assets/report/2025-26/page-",
+    ext: ".jpg",
+    pdf: "assets/report/JCIN-UNILAG-Impact-Report-2025-26.pdf",
+    note: "The Programs & Projects Impact Report 2025/26, modelled on JCI's 2026 Impact Report. Flip through it here, or download the PDF."
+  },
 
   // Year at a glance (from the P&P Impact Report 2025/26, section 3)
   glance: [
