@@ -71,7 +71,7 @@
   html +=
     '<section id="glance" class="ir-opener"><div class="wrap">' +
     '<div class="eyebrow">Year at a glance</div>' +
-    '<h2>Eleven projects, one year</h2>' +
+    '<h2>Twelve projects, one year</h2>' +
     '<div class="ir-pills">' + I.chapters.map(function (c) { return '<a class="ir-pill" href="#' + c.id + '">' + esc(c.eyebrow) + "</a>"; }).join("") + "</div>" +
     factStrip(I.glance.map(function (g) { return [g.label, g.value]; })) +
     "</div></section>";

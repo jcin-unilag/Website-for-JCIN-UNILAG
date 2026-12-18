@@ -75,7 +75,7 @@ window.SITE = {
      Only use figures we can defend. Use a range if a number isn't confirmed. */
   statsYear: "2025/26",
   stats: [
-    { value: "11",  label: "projects planned and delivered by members" },
+    { value: "12",  label: "projects planned and delivered by members" },
     { value: "15",  label: "external engagements with partners, chapters and programmes" },
     { value: "1st", label: "place at the LASU Quiz competition", highlight: true },
     { value: "2nd", label: "place at the IHOC competition" }
@@ -94,10 +94,10 @@ window.SITE = {
       tone: "teal"
     },
     {
-      title: "39th Convention & 40th Investiture",
+      title: "Convention & Investiture 2027",
       date: "",
       dateConfirmed: false,
-      description: "Our anniversary convention and the investiture of the board.",
+      description: "Our 40th anniversary convention and the investiture of the next board.",
       image: "",
       button: { label: "Register", url: "" },
       tone: "dark"
@@ -302,7 +302,11 @@ window.SITE = {
     { year: "2025/26", date: "Feb 2026", name: "Programs & Projects Team Hangout", category: "Membership & Experience",
       summary: "Gather and Groove: a day of games and bonding at Lagoon Front for the Programs & Projects team.",
       stat: "26", statLabel: "members",
-      chairs: "Giwa Taiwo Hameedah and Simisola Maymunah", photo: "assets/projects/team-hangout.jpg" }
+      chairs: "Giwa Taiwo Hameedah and Simisola Maymunah", photo: "assets/projects/team-hangout.jpg" },
+    { year: "2025/26", date: "Aug 2026", name: "39th Convention & 40th Investiture", category: "Membership & Experience",
+      summary: "The finale of the year, themed REACH: A Legacy of Excellence. An awards night for board members, project chairs, team members and rookies, a celebration of the Class of 2026, and the investiture of the 2026/27 board.",
+      stat: "169", statLabel: "awards · 122 attendees",
+      chairs: "Joy Oluwakanyinsola Abel and Taiwo Olayiwola", photo: "assets/projects/convention.jpg" }
   ],
 
   /* This year's planned projects (from the 2026/27 plans of action). */

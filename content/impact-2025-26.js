@@ -18,14 +18,14 @@
 window.IMPACT = {
   year: "2025/26",
   title: "2025/26 Impact Report",
-  intro: "Our 2025/26 year in one place: eleven projects planned, funded and delivered by members, from free tutoring and a school Pad Bank to a marketplace clean-up and a campus-wide welcome for new students. Everything here comes from the reports our project teams wrote.",
+  intro: "Our 2025/26 year in one place: twelve projects planned, funded and delivered by members, from free tutoring and a school Pad Bank to a marketplace clean-up and a campus-wide welcome for new students. Everything here comes from the reports our project teams wrote.",
 
   // Report cover shown in "Read the report" (A4 portrait image)
   cover: "assets/report/impact-report-2025-26-cover.jpg",
 
   // Year at a glance (from the P&P Impact Report 2025/26, section 3)
   glance: [
-    { value: "11", label: "Projects delivered" },
+    { value: "12", label: "Projects delivered" },
     { value: "2,000+", label: "Direct beneficiaries" },
     { value: "20+", label: "Partners and collaborators" },
     { value: "100+", label: "Volunteers mobilised" }
@@ -63,8 +63,8 @@ window.IMPACT = {
     {
       id: "membership", category: "Membership & Experience", eyebrow: "Membership & Experience",
       title: "A home for every Jaycee",
-      intro: "The projects that keep members connected: a back-to-school hangout, a week of Valentine activities, a directorate hangout and an inter-organisation sports day.",
-      facts: [["Projects", "4"], ["Hangout attendees", "90"], ["Directorate members", "26"], ["Team titles at Sports Day", "3/3"]]
+      intro: "The projects that keep members connected: a back-to-school hangout, a week of Valentine activities, a directorate hangout, an inter-organisation sports day and the Convention that closed the year.",
+      facts: [["Projects", "5"], ["Hangout attendees", "90"], ["Directorate members", "26"], ["Team titles at Sports Day", "3/3"]]
     }
   ],
 
@@ -135,6 +135,12 @@ window.IMPACT = {
       lead: "JCIN UNILAG Week closed with a day of competition and friendship.",
       body: "Members played football, track races, volleyball and basketball alongside Maritime Forum, Rotaract Club of Lagos and TIS. JCIN UNILAG swept the team events, and the day opened doors: Maritime Forum later invited us to its conference.",
       facts: [["Organisations taking part", "4"], ["Team titles won", "3/3"]]
+    },
+    "39th Convention & 40th Investiture": {
+      where: "ISL Hall, Distance Learning Institute, UNILAG",
+      lead: "Our flagship night closed the year by celebrating our own.",
+      body: "Board members, project chairs, team members and rookies were recognised for the year's work, the Class of 2026 was celebrated, and a keynote showed guests what JCI offers. The night ended with the 40th investiture, the formal handover from the REACH board to the 2026/27 board. A 19-member team planned it over four months.",
+      facts: [["Attendees", "122"], ["Awards, plaques and certificates", "169"], ["Project chairs and co-chairs recognised", "27"], ["Planning team", "19 members"]]
     }
   },
 
