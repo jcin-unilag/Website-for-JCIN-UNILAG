@@ -51,7 +51,7 @@ window.SITE = {
   menuPhotos: {
     whoWeAre: "assets/photos/menu-who-we-are.jpg", legacy: "assets/photos/menu-legacy.jpg",
     leadership: "assets/photos/menu-leadership.jpg", impact: "assets/photos/menu-impact.jpg",
-    individual: "assets/photos/menu-individual.jpg", business: "", community: "assets/photos/menu-community.jpg", international: "", events: "assets/photos/menu-events.jpg"
+    individual: "assets/photos/menu-individual.jpg", business: "assets/photos/menu-business.jpg", community: "assets/photos/menu-community.jpg", international: "assets/photos/menu-international.jpg", events: "assets/photos/menu-events.jpg"
   },
 
   /* ---------- FORMS ----------
