@@ -140,7 +140,8 @@
     },
     events: function () {
       var tones = { teal: "teal", dark: "dark", blue: "" };
-      return (S.events || []).map(function (e) {
+      var evs = (S.events || []).slice().sort(function (x, y) { return (x.past ? 1 : 0) - (y.past ? 1 : 0); });
+      return evs.map(function (e) {
         var img = e.image
           ? '<div class="ph photo" style="background:url(' + esc(e.image) + ') center/cover"></div>'
           : '<div class="ph ' + (tones[e.tone] || "") + '">' + (LIVE ? "" : "<small>Photo: " + esc(e.title) + "</small>") + "</div>";
@@ -151,7 +152,8 @@
         var button = b.url
           ? '<a href="' + esc(b.url) + '" class="btn btn-blue">' + esc(b.label) + "</a>"
           : (LIVE ? "" : '<span class="btn btn-blue" style="opacity:.55;cursor:default">' + esc(b.label || "Details") + "</span>");
-        return '<article class="ev">' + img + '<div class="body"><div class="date">' + date + "</div><h3>" + esc(e.title) +
+        if (e.past) date = '<span class="ev-tag">Recap</span> Held ' + esc(e.date);
+        return '<article class="ev' + (e.past ? " past" : "") + '">' + img + '<div class="body"><div class="date">' + date + "</div><h3>" + esc(e.title) +
           "</h3><p>" + esc(e.description) + "</p>" + button + "</div></article>";
       }).join("");
     },

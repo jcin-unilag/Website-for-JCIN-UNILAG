@@ -43,7 +43,7 @@
     '<section class="page-hero ir-hero">' +
     '<img class="ripple" src="assets/ripple-arcs.svg" alt="">' +
     '<div class="wrap"><div class="inner">' +
-    '<div class="crumb"><a href="index.html">Home</a> / <a href="about.html">About</a> / Impact Report</div>' +
+    '<div class="eyebrow page-label">Publications</div>' +
     "<h1>" + esc(I.title) + "</h1>" +
     '<div class="hero-bar"></div>' +
     "<p>" + esc(I.intro) + "</p>" +

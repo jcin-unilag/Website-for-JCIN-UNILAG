@@ -65,7 +65,7 @@ window.SITE = {
   /* ---------- RECRUITMENT (Join page) ---------- */
   recruitment: {
     isOpen: true,                                // true = show "Apply now"; false = show "Opens soon"
-    window: "First batch open now",               // e.g. "1 – 20 December 2026"
+    window: "First batch closed",                 // e.g. "1 – 20 December 2026" or "Open now"
     inductionDate: "Thursday, 17 December 2026", // e.g. "Saturday, 13 December 2026"
     nextWindow: "around March 2027",             // when the next batch opens
     dues: "shared during recruitment"           // membership dues, e.g. "₦5,000 per year"
@@ -85,12 +85,13 @@ window.SITE = {
      Put the soonest event first. Remove events once they've passed. */
   events: [
     {
-      title: "Induction of New Members",
+      title: "General Assembly & Induction: Highlights",
       date: "Thursday, 17 December 2026",
       dateConfirmed: true,
-      description: "Our first batch of new members for 2026/27 take the oath and officially join JCIN UNILAG.",
-      image: "assets/photos/induction.jpg",
-      button: { label: "Join to attend", url: "join.html" },
+      past: true,                                  // past events show as a recap, after upcoming ones
+      description: "Our first batch of 2026/27 members took the oath and officially joined JCIN UNILAG. Photos and highlights from the day are coming soon.",
+      image: "",                                   // add a photo from the day, e.g. "assets/photos/ga-induction-2026.jpg"
+      button: { label: "See the highlights", url: "" },
       tone: "teal"
     },
     {
