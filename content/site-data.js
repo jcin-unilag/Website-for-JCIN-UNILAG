@@ -278,7 +278,7 @@ window.SITE = {
     { year: "2025/26", date: "June 2026", name: "Mental Health Awareness", category: "Health",
       summary: "A webinar on Prioritising Mental Wellbeing in Academic Spaces, covering academic pressure, burnout and coping, with an anonymous question box so students could ask freely.",
       stat: "2", statLabel: "expert speakers",
-      chairs: "Mercy Ajayi", photo: "assets/projects/mental-health-awareness.jpg" },
+      chairs: "Mercy Ajayi and Babalola Rhoda", photo: "assets/projects/mental-health-awareness.jpg" },
     { year: "2025/26", date: "June 2026", name: "Public Speaking & Spelling Bee", category: "Education",
       summary: "We wrote the rules, scoring, topics and word list, sourced the judges and ran scoring and timekeeping for a campus public speaking competition and spelling bee.",
       stat: "25", statLabel: "competitors · 100+ audience",
