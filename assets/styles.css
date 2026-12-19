@@ -1,5 +1,5 @@
 :root{
-    color-scheme: light dark;  /* the site has its own dark version (see DARK MODE at the end), so phones use it instead of auto-darkening */
+    color-scheme: only light;  /* always light (Bruce, 19 Dec 2026); also asks phones not to auto-darken the site */
     --blue:#0097D7; --black:#130F2D; --white:#FFFFFF;
     --navy:#1F4789; --teal:#57BCBC; --yellow:#EFC40F;
     --blue-25:#BFE5F5; --blue-10:#E6F5FB; --grey:#5B5873; --line:#E4E3EC;
@@ -758,67 +758,7 @@ img.hs.xl{border-radius:24px}
   html.menu-open,html.menu-open body{overflow:hidden}
 }
 
-/* =====================================================================
-   DARK MODE — used when the phone or computer is set to dark mode.
-   Phones (incl. Samsung Internet and Chrome's auto-dark) use these styles
-   instead of recolouring the site themselves. Brand colours stay the same;
-   white surfaces become deep navy and text becomes light.
-   ===================================================================== */
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0E0B24; --surface:#1A1640; --surface-2:#231E4F; --text:#ECEBF5;
-    --grey:#B4B1CB; --line:#2E2A55; --blue-10:#14113A; --blue-25:#24306A; --navy-text:#8CCBEA;
-  }
-  body{background:var(--bg);color:var(--text)}
-  header{background:rgba(14,11,36,.94);border-bottom-color:var(--line)}
-  .menu-btn{color:var(--text)}
-  .nav ul a{color:var(--text)}
-  .nav ul a:hover,.nav ul a.active{color:var(--blue)}
 
-  /* menus */
-  .mega,.nav .dd,.nav.open ul{background:var(--surface);border-color:var(--line)}
-  .mtitle,.nav .mcol ul a,.arr{color:var(--text)}
-  .nav.open .mcol ul a,.nav.open .dd a{color:var(--grey)}
-  .nav .dd a:hover{background:var(--surface-2)}
-
-  /* surfaces that were white */
-  .feat,.levels div,.purposes li,.card,.big-steps div,.notice,.form,.org-node,.org-group,.org-base,
-  .bcard,.pp,.portrait,.structure,.tcard,.office,.pc,.ir-leg,.ao-card,.ao-stats .stat,.ao-howto,.ao-person,
-  .route a,.stat{background:var(--surface)}
-  .ucard.lead,.office-lead .ucard,.org-group .org-node{background:var(--surface-2);border-color:var(--line)}
-  .board-panel{background:var(--blue-10);border-color:var(--line)}
-  .year-tabs button{background:var(--surface-2);color:var(--text)}
-  .year-tabs button[aria-selected="true"]{background:var(--blue);color:#fff}
-  .filters button{background:var(--surface);color:var(--text);border-color:var(--line)}
-  .filters button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
-  .tcard.lead,.org-node.top{background:#05040F;border-color:var(--line)}
-  .ir-leg.ir-dark{background:#05040F;border-color:var(--line)}
-
-  /* text that was dark navy/black */
-  .stat .num.y,.org-foot b,.ir-meta dd,.ir-leg-num span{color:var(--text)}
-  .levels b,.org-tier-label,.unit-label,.chip,.ao-planned li{color:var(--navy-text)}
-  .btn-ghost{border-color:var(--text);color:var(--text)}
-  .btn-ghost:hover{background:var(--text);color:var(--black)}
-  .ir-pill{background:var(--surface-2);color:var(--text)}
-  .ir-book-btn{background:var(--surface);color:var(--text);border-color:var(--line)}
-
-  /* forms */
-  .form input,.form select,.form textarea{background:var(--bg);color:var(--text);border-color:var(--line)}
-  .form input::placeholder,.form textarea::placeholder{color:#7F7B9C}
-  .form-status.ok{background:#0F3A28;color:#BDF0D6}
-  .form-status.warn{background:#3A3108;color:#FCE9A6}
-  .form-status.err{background:#401416;color:#F8C6C6}
-
-  /* partner logos stay on white tiles so they read properly */
-  .partner-logo{background:#fff;border-color:var(--line)}
-
-  /* small numbered icons that used the brand black */
-  .card .ic,.big-steps .ic{box-shadow:0 0 0 1px rgba(255,255,255,.18)}
-
-  /* images with white gutters: soften against the dark page */
-  .hl-members img{background:var(--surface)}
-  .ir-book .page{background:#fff}
-}
 
 /* ===== Past Presidents: horizontal timeline (Leadership page) ===== */
 #past-presidents .wrap{position:relative}
@@ -840,5 +780,4 @@ img.hs.xl{border-radius:24px}
 .pp-track .pp b{display:block;font-size:15.5px;font-weight:600;line-height:1.3;color:inherit}
 .pp-track .pp span{display:block;font-size:13px;color:var(--grey);margin-top:4px;font-style:italic}
 @media (max-width:620px){.pp-controls{position:static;justify-content:flex-start;margin-top:-12px;margin-bottom:8px}.pp-track .pp{width:160px;margin-right:18px}.pp-track .pp-photo{width:84px;height:84px}.pp-track::before{top:42px}}
-@media (prefers-color-scheme: dark){.pp-btn{background:var(--surface);color:var(--text)}}
 .pp-track .pp-photo.hs-empty{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
