@@ -115,10 +115,18 @@
     var parts = n.trim().split(/\s+/);
     return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
   }
+  /* Round headshots use a face-centred square version of each board photo
+     (same file name ending in -sq.jpg). If there isn't one, the full photo is used. */
+  function sqPhoto(src) { return /\/board\/.+\.jpg$/.test(src) && !/-sq\.jpg$/.test(src) ? src.replace(/\.jpg$/, "-sq.jpg") : src; }
+  function roundImg(src, cls, alt) {
+    var sq = sqPhoto(src);
+    return '<img class="' + cls + '" src="' + esc(sq) + '" alt="' + esc(alt) + '"' +
+      (sq !== src ? ' onerror="this.onerror=null;this.src=\'' + esc(src) + '\'"' : "") + ">";
+  }
   function avatar(b, size) {
     var cls = "hs " + (size || "");
     return b.photo
-      ? '<img class="' + cls + '" src="' + esc(b.photo) + '" alt="' + esc(b.name || b.title) + '">'
+      ? roundImg(b.photo, cls, b.name || b.title)
       : '<div class="' + cls + ' hs-empty" aria-hidden="true">' + initials(b.name) + "</div>";
   }
   function nameOr(b) { return b.name ? esc(b.name) : "Name " + TBC; }
@@ -324,6 +332,7 @@
               '<div class="ucard lead">' + avatar(d || {}, "sm") + '<div><span class="mini-label">' + (u.leadLabel || (d && /^chair/i.test(d.title) ? "Chair" : d && /director/i.test(d.title) ? "Director" : "Lead")) + '</span><b>' + (d && d.name ? esc(d.name) : "Name TBC") + "</b><em>" + esc(d ? d.title : "") + "</em></div></div>" +
               (team.length ? team.map(function (t) {
                 var o2 = typeof t === "string" ? { name: t, role: "Member" } : t;
+                if (!o2.photo) { var match = people.filter(function (x) { return x.name === o2.name; })[0]; if (match && match.photo) o2 = Object.assign({}, o2, { photo: match.photo }); }
                 return '<div class="ucard' + (o2.label ? " lead" : "") + '">' + avatar(o2, "sm") + "<div>" + (o2.label ? '<span class="mini-label">' + esc(o2.label) + "</span>" : "") + "<b>" + esc(o2.name) + "</b><em>" + esc(o2.role || "Member") + "</em></div></div>";
               }).join("") : ((u.solo || LIVE) ? "" : '<div class="ucard ghost">Team members ' + TBC + "</div>")) +
             "</div></div>";
@@ -421,7 +430,7 @@
     var projs = (A.projects || []).map(function (n) { return (S.projects || []).filter(function (p) { return p.name === n; })[0]; }).filter(Boolean);
     var planned = A.planned ? '<div class="ao-planned"><h3>Planned for ' + esc(S.currentBoard || "2026/27") + '</h3><ul>' + A.planned.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>" : "";
     var contacts = (A.contacts || []).map(person).filter(Boolean).map(function (p) {
-      var img = p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<span class="ao-ini">' + esc(p.name.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("")) + "</span>";
+      var img = p.photo ? roundImg(p.photo, "", p.name) : '<span class="ao-ini">' + esc(p.name.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("")) + "</span>";
       return '<a class="ao-person" href="leadership.html#' + esc(p.id) + '">' + img + "<b>" + esc(p.name) + "</b><span>" + esc(p.title) + "</span></a>";
     }).join("");
     var others = Object.keys(S.areas).filter(function (k) { return k !== key; }).map(function (k) {

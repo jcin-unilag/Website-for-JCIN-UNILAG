@@ -148,6 +148,9 @@ window.SITE = {
      - people: everyone on that board. id must be unique (no spaces).
      - photo: portrait headshot, same background for everyone, ideally
        600x800px, e.g. "assets/board/2026/atiku.jpg". Leave "" for initials.
+       Round photos (structure, area pages) use a square, face-centred copy with
+       the same name ending in -sq.jpg (e.g. atiku-sq.jpg, 320x320). If it is
+       missing, the full photo is used instead.
      - structure: who reports to whom. "lead" and "director" use people ids.
        team: names of members in that directorate (optional).          */
   currentBoard: "2026/27",

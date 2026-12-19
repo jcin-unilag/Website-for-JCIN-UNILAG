@@ -316,7 +316,7 @@
 .ph.photo::after{display:none}
 
 /* ===== Leadership page ===== */
-.hs{border-radius:50%;object-fit:cover;flex:none;background:var(--blue-10)}
+.hs{border-radius:50%;object-fit:cover;object-position:center 22%;flex:none;background:var(--blue-10)}
 .hs-empty{display:grid;place-items:center;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue));letter-spacing:.02em}
 .hs.sm{width:44px;height:44px;font-size:14px}
 .hs.lg{width:120px;height:120px;font-size:34px;margin:0 auto 18px}
