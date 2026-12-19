@@ -1,4 +1,5 @@
 :root{
+    color-scheme: only light;  /* keep our own colours: stops phones from auto-darkening the site */
     --blue:#0097D7; --black:#130F2D; --white:#FFFFFF;
     --navy:#1F4789; --teal:#57BCBC; --yellow:#EFC40F;
     --blue-25:#BFE5F5; --blue-10:#E6F5FB; --grey:#5B5873; --line:#E4E3EC;
