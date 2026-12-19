@@ -79,6 +79,17 @@
       var el = document.getElementById("nav");
       var open = el.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "✕" : "☰";
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.documentElement.classList.toggle("menu-open", open);
+    });
+    // close the phone menu when a link inside it is tapped (e.g. a #section on the same page)
+    header.addEventListener("click", function (e) {
+      if (e.target.closest(".nav.open ul a")) {
+        document.getElementById("nav").classList.remove("open");
+        document.documentElement.classList.remove("menu-open");
+        btn.textContent = "☰"; btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Open menu");
+      }
     });
   }
 

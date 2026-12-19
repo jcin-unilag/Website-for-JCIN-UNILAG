@@ -751,3 +751,8 @@ img.hs.xl{border-radius:24px}
 .hl-members{margin-top:64px}
 .hl-members img{display:block;width:100%;max-width:980px;border-radius:var(--radius);background:#fff}
 .hl-more{margin-top:32px}
+/* Phone/tablet menu: fill the screen below the header and keep the page still behind it */
+@media (max-width:1000px){
+  .nav.open ul{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overscroll-behavior:contain;padding-bottom:40px;box-shadow:0 12px 24px rgba(19,15,45,.12)}
+  html.menu-open,html.menu-open body{overflow:hidden}
+}
