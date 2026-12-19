@@ -754,7 +754,7 @@ img.hs.xl{border-radius:24px}
 .hl-more{margin-top:32px}
 /* Phone/tablet menu: fill the screen below the header and keep the page still behind it */
 @media (max-width:1000px){
-  .nav.open ul{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overscroll-behavior:contain;padding-bottom:40px;box-shadow:0 12px 24px rgba(19,15,45,.12)}
+  .nav.open > ul{max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overscroll-behavior:contain;padding-bottom:40px;box-shadow:0 12px 24px rgba(19,15,45,.12)}
   html.menu-open,html.menu-open body{overflow:hidden}
 }
 
@@ -781,3 +781,16 @@ img.hs.xl{border-radius:24px}
 .pp-track .pp span{display:block;font-size:13px;color:var(--grey);margin-top:4px;font-style:italic}
 @media (max-width:620px){.pp-controls{position:static;justify-content:flex-start;margin-top:-12px;margin-bottom:8px}.pp-track .pp{width:160px;margin-right:18px}.pp-track .pp-photo{width:84px;height:84px}.pp-track::before{top:42px}}
 .pp-track .pp-photo.hs-empty{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+
+/* Devices in dark mode: the site stays light, but the header bar turns navy and
+   shows the white "Part White" logo (assets/logo-inverted.png). Phones that force
+   dark mode anyway then still show a readable logo. */
+@media (prefers-color-scheme: dark){
+  header{background:rgba(19,15,45,.97);border-bottom-color:#2A2647}
+  .menu-btn{color:#fff}
+}
+@media (prefers-color-scheme: dark) and (min-width:1001px){
+  .nav > ul > li > a{color:#fff}
+  .nav > ul > li > a:hover,.nav > ul > li > a.active{color:var(--blue)}
+  .nav .caret{color:#BEBBD3}
+}
