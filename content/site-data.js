@@ -250,9 +250,35 @@ window.SITE = {
     },
 
     "2025/26": {
-      theme: "",
-      archived: true,      // shows "Board list coming soon" until people are added
-      people: [],
+      theme: "REACH",
+      themeLine: "Retention · Empowerment · Awareness · Collaboration · Home",
+      archived: true,      // past board: photos and titles only, no organisational structure
+      people: [
+        { id: "president", name: "Korede Ibukunoluwa David-Oluwole", title: "President", photo: "assets/board/2025/korede-ibukunoluwa-david-oluwole.jpg", linkedin: "" },
+        { id: "ipp", name: "Isaac Temitope Ajenifuja", title: "Immediate Past President", photo: "assets/board/2025/isaac-temitope-ajenifuja.jpg", linkedin: "" },
+        { id: "evp", name: "Oyinkansola Oyindamola Afolabi", title: "Executive Vice President", photo: "assets/board/2025/oyinkansola-oyindamola-afolabi.jpg", linkedin: "" },
+        { id: "vp-ib", name: "Cynthia Adeagbo Ajagunna", title: "Vice President (Individual and Business)", photo: "assets/board/2025/cynthia-adeagbo-ajagunna.jpg", linkedin: "" },
+        { id: "vp-ic", name: "Kaosara Temitope Ayinde", title: "Vice President (International and Community)", photo: "assets/board/2025/kaosara-temitope-ayinde.jpg", linkedin: "" },
+        { id: "glc", name: "Olamide Odunayo Salami", title: "General Legal Counsel", photo: "assets/board/2025/olamide-odunayo-salami.jpg", linkedin: "" },
+        { id: "gs", name: "Faith Oluwapelumi Babalola", title: "General Secretary", photo: "assets/board/2025/faith-oluwapelumi-babalola.jpg", linkedin: "" },
+        { id: "treasurer", name: "Bello Oluwatobi Abdulbasit", title: "Treasurer", photo: "assets/board/2025/bello-oluwatobi-abdulbasit.jpg", linkedin: "" },
+        { id: "ags", name: "Hadizah Morolake Munirudeen", title: "Assistant General Secretary", photo: "assets/board/2025/hadizah-morolake-munirudeen.jpg", linkedin: "" },
+        { id: "ea", name: "Fatimah Aderinale", title: "Executive Assistant to the President", photo: "assets/board/2025/fatimah-aderinale.jpg", linkedin: "" },
+        { id: "special-duties", name: "Favour Okonti", title: "Director of Special Duties", photo: "assets/board/2025/favour-okonti.jpg", linkedin: "" },
+        { id: "alumni", name: "Felicia Kofoworola Arogundade", title: "Director of Alumni Affairs", photo: "assets/board/2025/felicia-kofoworola-arogundade.jpg", linkedin: "" },
+        { id: "ad", name: "Adesanya Ayomide", title: "Director of Awards and Documentation", photo: "assets/board/2025/adesanya-ayomide.jpg", linkedin: "" },
+        { id: "pp1", name: "Adesanya Taiwo", title: "Director of Programs and Projects 1", photo: "assets/board/2025/adesanya-taiwo.jpg", linkedin: "" },
+        { id: "pp2", name: "Atiku AbdulMalik Omodolapo", title: "Director of Programs and Projects 2", photo: "assets/board/2025/atiku-abdulmalik-omodolapo.jpg", linkedin: "" },
+        { id: "sp", name: "Gabriel Oluwatobiloba Olowu", title: "Director of Sponsorship and Partnership", photo: "assets/board/2025/gabriel-oluwatobiloba-olowu.jpg", linkedin: "" },
+        { id: "bc1", name: "Fagbemi Taiwo", title: "Director of Brands and Communications 1", photo: "assets/board/2025/fagbemi-taiwo.jpg", linkedin: "" },
+        { id: "bc2", name: "Ayomiposi Opeyemi Adekanmbi", title: "Director of Brands and Communications 2", photo: "assets/board/2025/ayomiposi-opeyemi-adekanmbi.jpg", linkedin: "" },
+        { id: "eic", name: "Excel Ojemen", title: "Editor-In-Chief", photo: "assets/board/2025/excel-ojemen.jpg", linkedin: "" },
+        { id: "welfare", name: "Adeoye Williams", title: "Director of Welfare", photo: "assets/board/2025/adeoye-williams.jpg", linkedin: "" },
+        { id: "mg1", name: "Jesujuwon Gabriel Fasina", title: "Director of Membership and Growth 1", photo: "assets/board/2025/jesujuwon-gabriel-fasina.jpg", linkedin: "" },
+        { id: "mg2", name: "Naomi Simisola Babatunde", title: "Director of Membership and Growth 2", photo: "assets/board/2025/naomi-simisola-babatunde.jpg", linkedin: "" },
+        { id: "skills", name: "Oluwatoyin Esther", title: "Director of Skills and Development", photo: "assets/board/2025/oluwatoyin-esther.jpg", linkedin: "" },
+        { id: "ctt", name: "Jonathan Odunlade", title: "Director of Conference, Travels and Tours", photo: "assets/board/2025/jonathan-odunlade.jpg", linkedin: "" }
+      ],
       offices: []
     }
   },

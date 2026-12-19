@@ -291,6 +291,10 @@
 
     // ---- Structure: leadership tier + numbered office panels ----
     if (!structEl) return;
+    if (!(B.offices || []).length) {
+      structEl.innerHTML = '<p class="bp-empty">The organisational structure is shown for the current board. Select ' + esc(S.currentBoard || "the current year") + " above to see it.</p>";
+      return;
+    }
     var tier = "";
     if (lt.lead) {
       var L = get(lt.lead);
