@@ -91,9 +91,9 @@ window.SITE = {
       date: "Thursday, 17 December 2026",
       dateConfirmed: true,
       past: true,                                  // past events show as a recap, after upcoming ones
-      description: "Our first batch of 2026/27 members took the oath and officially joined JCIN UNILAG. Meet our new members in the photo album.",
+      description: "Our first batch of 2026/27 members took the oath and officially joined JCIN UNILAG. Meet our new members.",
       image: "assets/photos/ga-induction-2026.jpg",
-      button: { label: "See the photos", url: "https://photos.app.goo.gl/mSpnz1TXvaTqqS9eA" },
+      button: { label: "See the highlights", url: "events.html#ga-highlights" },
       tone: "teal"
     },
     {
