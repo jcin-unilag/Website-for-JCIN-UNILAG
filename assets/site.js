@@ -408,9 +408,7 @@
       return '<article class="ao-card"><div class="ao-when">' + esc(o.when) + "</div><h3>" + esc(o.name) + "</h3><p>" + esc(o.text) + "</p>" +
         '<a class="btn btn-blue btn-sm" href="' + esc(askUrl(o)) + '">' + (o.url ? "Find out more" : "I'm interested") + "</a></article>";
     }).join("");
-    var howTo = A.howTo ? '<div class="ao-howto"><h3>' + esc(A.howTo.title) + '</h3><ol>' + A.howTo.steps.map(function (h) {
-        return "<li><b>" + esc(h.name) + "</b><span>" + esc(h.text) + "</span></li>";
-      }).join("") + '</ol><a href="join.html" class="btn btn-blue">How to join JCIN UNILAG</a></div>' : "";
+    var howTo = A.joinOnly ? '<p class="ao-join"><a href="join.html" class="btn btn-blue">How to join JCIN UNILAG</a></p>' : "";
     var record = (A.record || []).map(function (r) {
       return '<div class="stat"><div class="num">' + esc(r.stat) + "</div><p>" + esc(r.text) + "</p></div>";
     }).join("");
@@ -427,9 +425,9 @@
     areaEl.innerHTML =
       '<section class="page-hero ao-hero"><img class="ripple" src="assets/ripple-arcs.svg" alt=""><div class="wrap ao-hero-grid"><div class="inner">' +
         '<div class="eyebrow page-label">What we do · Area ' + esc(A.n) + "</div><h1>" + esc(A.title) + '</h1><div class="hero-bar"></div><p>' + esc(A.lead) + "</p>" +
-        '<nav class="subnav" aria-label="On this page"><a href="#offer">' + (A.howTo ? "Get involved" : "On offer this year") + '</a><a href="#record">What we did</a><a href="#contacts">Who to talk to</a></nav>' +
+        '<nav class="subnav" aria-label="On this page"><a href="#offer">' + (A.joinOnly ? "Get involved" : "On offer this year") + '</a><a href="#record">What we did</a><a href="#contacts">Who to talk to</a></nav>' +
       '</div><img class="ao-hero-img" src="' + esc(A.photo) + '" alt=""></div></section>' +
-      '<section id="offer"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--blue)">' + esc(A.short) + '</div><h2>' + (A.howTo ? "Get <strong>involved</strong>" : "On offer <strong>this year</strong>") + '</h2><p>' + esc(A.intro) + "</p></div>" +
+      '<section id="offer"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--blue)">' + esc(A.short) + '</div><h2>' + (A.joinOnly ? "Get <strong>involved</strong>" : "On offer <strong>this year</strong>") + '</h2><p>' + esc(A.intro) + "</p></div>" +
         (offer ? '<div class="ao-grid">' + offer + "</div>" : "") + howTo + planned +
         (A.partnerNote ? '<div class="notice ao-notice"><div><b>For employers and organisations</b><p>' + esc(A.partnerNote) + '</p></div><a href="partner.html" class="btn btn-blue">Partner with us</a></div>' : "") +
       "</div></section>" +
