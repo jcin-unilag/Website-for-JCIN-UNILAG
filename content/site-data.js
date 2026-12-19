@@ -109,8 +109,8 @@ window.SITE = {
     {
       id: "impact-summit",
       title: "IMPACT Summit",
-      date: "January 2027",
-      dateConfirmed: false,
+      date: "To be confirmed",
+      dateConfirmed: true,                         // true so the card shows just "To be confirmed"
       description: "Our flagship gathering for students, speakers and partners.",
       image: "",
       button: { label: "Register interest", url: "" },
