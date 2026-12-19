@@ -322,6 +322,108 @@ window.SITE = {
     { category: "Legacy", names: ["40th Anniversary & Convention", "Alumni engagement"] }
   ],
 
+  /* ---------- AREAS OF OPPORTUNITY (one page each) ----------
+     individual-development.html, business-entrepreneurship.html,
+     community-impact.html, international-cooperation.html.
+     offer:  what members can take part in this year (from the 2026/27 plans of action).
+             when: timeline as planned. ask: the subject line used when a member clicks the button.
+     record: what we did last year (from the 2025/26 project reports).
+     projects: names from the PROJECTS list below, shown as project cards.
+     contacts: board ids (see LEADERSHIP) for the "Who to talk to" row.
+     Add a link to an offer with url: "https://..." and the button goes straight there. */
+  areas: {
+    individual: {
+      page: "individual-development.html",
+      n: "01", title: "Individual Development", short: "Trainings & Mentorship",
+      photo: "assets/photos/menu-individual.jpg",
+      lead: "Trainings, mentorship and real responsibility, so every member leaves with skills they can name.",
+      intro: "JCI calls this the first Area of Opportunity: helping young people grow as people and as leaders. At JCIN UNILAG that means hands-on training, a mentor who checks in, and the chance to lead a real team on a real project. Pick what you need below and tell us; we'll point you to the next session.",
+      offer: [
+        { name: "IMPACT Skills Academy", when: "Nov 2026 – Apr 2027", text: "Hands-on workshops in public speaking, project management, digital and AI tools, and personal branding.", ask: "IMPACT Skills Academy" },
+        { name: "JCI Academy training & certification", when: "Jan – Mar 2027", text: "Official JCI Academy modules and Train-the-Trainer sessions, with a certificate when you complete them.", ask: "JCI Academy training and certification" },
+        { name: "IMPACT Mentorship Circles", when: "Nov 2026 – Apr 2027", text: "Six-month mentorship cycles: you're matched with a mentor, set goals on a goal sheet and check in every month.", ask: "Mentorship Circles" },
+        { name: "Mentorship Classes", when: "Nov 2026 – Apr 2027", text: "A free mentorship class open to every member, and a paid class for members who want deeper guidance.", ask: "Mentorship Classes" },
+        { name: "Leadership Fireside Chats", when: "Monthly, Nov – Jun", text: "Honest conversations with business, community and JCI leaders, in person and online.", ask: "Leadership Fireside Chats" },
+        { name: "Project Shadowing & Project Lab", when: "Dec 2026 – May 2027", text: "New members shadow a project lead on a live project, then co-lead a task. Teams also run mini-projects using JCI's Plan-Do-Review method.", ask: "Project Shadowing and Project Lab" },
+        { name: "Project management training", when: "Once a semester", text: "Work plans, timelines, delegation, risk and reporting: the practical side of running a project.", ask: "Project management training" },
+        { name: "Member-led workshops", when: "Nov 2026 – May 2027", text: "Good at something? Teach it. Members run workshops for fellow members.", ask: "Running a member-led workshop" }
+      ],
+      record: [
+        { stat: "65", text: "people trained in CPR and emergency response at the Blood and Wellness Drive." },
+        { stat: "2", text: "training sessions for Educate A Child tutors on classroom management and leadership, both with full attendance." },
+        { stat: "1", text: "online training for Matriculation Awareness volunteers on confident engagement, pitching and handling rejection." }
+      ],
+      projects: ["Educate A Child", "Public Speaking & Spelling Bee", "Blood and Wellness Drive"],
+      contacts: ["vp-ic", "skills", "pp1", "pp2"]
+    },
+    business: {
+      page: "business-entrepreneurship.html",
+      n: "02", title: "Business & Entrepreneurship", short: "Career Clinics & Internships",
+      photo: "assets/photos/menu-business.jpg",
+      lead: "Career clinics, internships and real sponsor pitches, linking campus leadership to the working world.",
+      intro: "JCI's second Area of Opportunity is about preparing young people for work and enterprise. This year we're building links with firms and NGOs so members can sharpen their CVs, meet employers and find internships, and we're putting members in the room when we pitch to sponsors. Pick what you need below and tell us.",
+      offer: [
+        { name: "Career clinics", when: "Feb – Jun 2027", text: "Sessions with partner firms and NGOs on careers, interviews and getting your first role.", ask: "Career clinics" },
+        { name: "CV & LinkedIn clinics", when: "Feb – Jun 2027", text: "Get your CV reviewed and your LinkedIn profile sharpened so employers can find you.", ask: "CV and LinkedIn clinics" },
+        { name: "Internships & opportunities", when: "Feb – Jun 2027", text: "We're partnering with firms and NGOs to open internships and opportunities to members. Register your interest and we'll share them as they come in.", ask: "Internships and opportunities" },
+        { name: "Sponsorship & pitching skills", when: "Throughout the year", text: "Learn prospect research, sponsorship writing, outreach, pitching and reporting, and sit in on real sponsor meetings with a debrief afterwards.", ask: "Sponsorship and pitching skills" },
+        { name: "Financial literacy sessions", when: "Once a semester", text: "Practical money skills, delivered with partner organisations.", ask: "Financial literacy sessions" },
+        { name: "Leadership Fireside Chats", when: "Monthly, Nov – Jun", text: "Monthly conversations with business and community leaders about how they built their careers.", ask: "Leadership Fireside Chats" }
+      ],
+      record: [
+        { stat: "20+", text: "organisations worked with across our 2025/26 projects, from NGOs and health bodies to a recycling company and a bank." },
+        { stat: "1", text: "AI and workforce-readiness workshop co-hosted with a fellow JCI local organisation in Lagos." },
+        { stat: "15", text: "external engagements with partners, chapters and programmes." }
+      ],
+      projects: [],
+      partnerNote: "Are you an employer or organisation? Offer an internship, run a career clinic or host a session for our members.",
+      contacts: ["vp-ib", "sp", "pp1", "pp2"]
+    },
+    community: {
+      page: "community-impact.html",
+      n: "03", title: "Community Impact", short: "Community Projects",
+      photo: "assets/photos/menu-community.jpg",
+      lead: "Projects with schools, markets and communities around Lagos that leave something lasting behind.",
+      intro: "JCI's third Area of Opportunity is about solving real problems where we live. Every year our members plan, fund and deliver projects for the campus and the wider community, and every member can join a project team. Here is what's planned this year, how to get involved, and what we delivered last year.",
+      offer: [
+        { name: "Join a project team", when: "All year", text: "Every interested new member is offered a real role on a live project: planning, publicity, logistics, outreach or documentation.", ask: "Joining a project team" },
+        { name: "Volunteer on the day", when: "Per project", text: "Tutor, run a station, speak to students or help on the ground. Volunteers are briefed and trained before each project.", ask: "Volunteering on a project" },
+        { name: "Chair or co-chair a project", when: "Per project", text: "Lead a project from proposal to report, with a past chair on hand to share templates and lessons.", ask: "Chairing a project" },
+        { name: "Propose a project", when: "All year", text: "Seen a need on campus or in your community? Bring the idea and we'll help you shape it.", ask: "Proposing a project" }
+      ],
+      planned: ["Educate A Child", "Her Cycle, Her Health", "Blood & Wellness Drive", "Mental Health Awareness", "Cardio Health Partnership", "Clean the Community", "Matriculation Awareness", "Public Speaking & Spelling Bee"],
+      record: [
+        { stat: "2,000+", text: "direct beneficiaries across schools, marketplaces and the university community in 2025/26." },
+        { stat: "2", text: "lasting legacies: the Educate A Child Bookshelf and the Her Cycle, Her Health Pad Bank." },
+        { stat: "100+", text: "volunteers mobilised across the year's projects." }
+      ],
+      projects: ["Educate A Child", "Clean the Community", "Her Cycle, Her Health", "Blood and Wellness Drive", "Mental Health Awareness", "Matriculation Awareness"],
+      contacts: ["vp-ic", "pp1", "pp2"]
+    },
+    international: {
+      page: "international-cooperation.html",
+      n: "04", title: "International Cooperation", short: "Conventions & Competitions",
+      photo: "assets/photos/menu-international.jpg",
+      lead: "Conventions, competitions and a network that reaches across Nigeria and the 100+ countries of JCI.",
+      intro: "JCI's fourth Area of Opportunity connects members beyond their own campus. As a JCIN UNILAG member you belong to JCI Nigeria and to a global network, which means conferences to attend, other local organisations to compete against and learn from, and our own convention every year. Pick what you need below and tell us.",
+      offer: [
+        { name: "Conferences & conventions", when: "Through the year", text: "Travel with the LO to JCI Nigeria conferences and conventions. The Conference, Travels and Tours directorate handles registration, travel and transport.", ask: "Attending a JCI conference or convention" },
+        { name: "Inter-LO competitions", when: "Through the year", text: "Represent JCIN UNILAG in quizzes, debates and other competitions against other local organisations and student bodies.", ask: "Representing JCIN UNILAG in competitions" },
+        { name: "Inter-LO sports fixtures", when: "Through the year", text: "Play for JCIN UNILAG in fixtures against other organisations, organised by the Sport Committee.", ask: "Inter-LO sports fixtures" },
+        { name: "Convention & Investiture 2027", when: "Date to be announced", text: "Our 40th anniversary convention and the investiture of the next board. Help plan it or come and celebrate.", ask: "Convention and Investiture 2027", url: "events.html#convention" },
+        { name: "Networking at external programmes", when: "All year", text: "Members who attend external JCI programmes, conferences and partner events are encouraged to connect with experienced Jaycees and bring the lessons home.", ask: "External programmes and networking" }
+      ],
+      record: [
+        { stat: "1st", text: "place at the LASU Quiz competition." },
+        { stat: "2nd", text: "place at the IHOC competition." },
+        { stat: "3/3", text: "team titles at our inter-organisation Sports Day: male football, female football and basketball." },
+        { stat: "169", text: "awards presented at the 39th Convention & 40th Investiture, with 122 attendees." }
+      ],
+      projects: ["39th Convention & 40th Investiture", "Sports Day"],
+      contacts: ["vp-ic", "ctt", "anniv", "sports"]
+    }
+  },
+
   /* ---------- PAST PRESIDENTS (Leadership page) ----------
      Newest first. Alumni Affairs to complete the full list. */
   pastPresidents: [

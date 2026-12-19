@@ -40,10 +40,10 @@
       { t: "Our Impact", img: "impact", links: [["Impact Report 2025/26", "impact-report.html"], ["Projects & Impact", "projects.html"], ["Member Stories", "join.html#stories"]] }
     ]],
     ["projects", "What We Do", "projects.html", [
-      { t: "Individual Development", img: "individual", links: [["Trainings & Mentorship", "about.html#individual"]] },
-      { t: "Business & Entrepreneurship", img: "business", links: [["Career Clinics & Internships", "about.html#business"]] },
-      { t: "Community Impact", img: "community", links: [["Our Projects", "projects.html"]] },
-      { t: "International Cooperation", img: "international", links: [["Conventions & Competitions", "about.html#international"]] },
+      { t: "Individual Development", img: "individual", links: [["Trainings & Mentorship", "individual-development.html"]] },
+      { t: "Business & Entrepreneurship", img: "business", links: [["Career Clinics & Internships", "business-entrepreneurship.html"]] },
+      { t: "Community Impact", img: "community", links: [["Community Projects", "community-impact.html"], ["All Projects", "projects.html"]] },
+      { t: "International Cooperation", img: "international", links: [["Conventions & Competitions", "international-cooperation.html"]] },
       { t: "Meetings & Events", img: "events", links: [["Upcoming Events", "events.html#upcoming"], ["Convention & Investiture", "events.html#convention"], ["IMPACT Summit", "events.html#impact-summit"]] }
     ]],
     ["join", "Join", "join.html"],
@@ -51,7 +51,7 @@
     ["events", "News & Events", "events.html"],
     ["contact", "Contact", "contact.html"]
   ];
-  var sectionOf = { leadership: "about", impact: "about", events: "events" };
+  var sectionOf = { leadership: "about", impact: "about", events: "events", area: "projects" };
   var header = document.getElementById("site-header");
   if (header) {
     header.innerHTML =
@@ -358,13 +358,7 @@
 
   /* ---------- Projects page ---------- */
   var catColor = { "Education": "var(--blue)", "Health": "#3E9F9F", "Community": "var(--navy)", "Membership & Experience": "#5B6FA8", "Legacy": "#B8920B" };
-  var projGrid = document.getElementById("project-grid");
-  var projFilters = document.getElementById("project-filters");
-  if (projGrid && S.projects) {
-    var cats = ["All"].concat(S.projects.map(function (p) { return p.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
-    function drawProjects(cat) {
-      var list = S.projects.filter(function (p) { return cat === "All" || p.category === cat; });
-      projGrid.innerHTML = list.map(function (p) {
+  function projCard(p) {
         var img = p.photo
           ? '<div class="pc-img" style="background-image:url(' + esc(p.photo) + ')"></div>'
           : '<div class="pc-img pc-empty" style="--c:' + (catColor[p.category] || "var(--blue)") + '">' + (LIVE ? "" : "<span>Photos " + TBC + "</span>") + "</div>";
@@ -372,7 +366,14 @@
           "<h3>" + esc(p.name) + "</h3><p>" + esc(p.summary) + "</p>" +
           (p.stat ? '<div class="pc-stat"><b>' + esc(p.stat) + "</b><span>" + esc(p.statLabel) + "</span></div>" : "") +
           (p.chairs ? '<div class="pc-chairs">Led by ' + esc(p.chairs) + "</div>" : "") + "</div></article>";
-      }).join("");
+      }
+  var projGrid = document.getElementById("project-grid");
+  var projFilters = document.getElementById("project-filters");
+  if (projGrid && S.projects) {
+    var cats = ["All"].concat(S.projects.map(function (p) { return p.category; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+    function drawProjects(cat) {
+      var list = S.projects.filter(function (p) { return cat === "All" || p.category === cat; });
+      projGrid.innerHTML = list.map(projCard).join("");
     }
     if (projFilters) {
       projFilters.innerHTML = cats.map(function (c, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
@@ -390,6 +391,53 @@
       return '<div class="up-col"><div class="up-cat" style="--c:' + (catColor[g.category] || "var(--blue)") + '">' + esc(g.category) + "</div><ul>" +
         g.names.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>";
     }).join("");
+  }
+
+
+  /* ---------- Area of Opportunity pages ---------- */
+  var areaEl = document.getElementById("area-page");
+  if (areaEl && S.areas) {
+    var key = areaEl.getAttribute("data-area"), A = S.areas[key];
+    var board = ((S.boards || {})[S.currentBoard || ""] || {}).people || [];
+    if (!board.length) { for (var yk in (S.boards || {})) { if ((S.boards[yk].people || []).length) { board = S.boards[yk].people; break; } } }
+    var person = function (id) { return board.filter(function (x) { return x.id === id; })[0]; };
+    var askUrl = function (o) {
+      return o.url || ("contact.html?topic=area&subject=" + encodeURIComponent("Interested in: " + o.ask) + "&area=" + encodeURIComponent(A.title));
+    };
+    var offer = (A.offer || []).map(function (o) {
+      return '<article class="ao-card"><div class="ao-when">' + esc(o.when) + "</div><h3>" + esc(o.name) + "</h3><p>" + esc(o.text) + "</p>" +
+        '<a class="btn btn-blue btn-sm" href="' + esc(askUrl(o)) + '">' + (o.url ? "Find out more" : "I'm interested") + "</a></article>";
+    }).join("");
+    var record = (A.record || []).map(function (r) {
+      return '<div class="stat"><div class="num">' + esc(r.stat) + "</div><p>" + esc(r.text) + "</p></div>";
+    }).join("");
+    var projs = (A.projects || []).map(function (n) { return (S.projects || []).filter(function (p) { return p.name === n; })[0]; }).filter(Boolean);
+    var planned = A.planned ? '<div class="ao-planned"><h3>Planned for ' + esc(S.currentBoard || "2026/27") + '</h3><ul>' + A.planned.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") + "</ul></div>" : "";
+    var contacts = (A.contacts || []).map(person).filter(Boolean).map(function (p) {
+      var img = p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<span class="ao-ini">' + esc(p.name.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("")) + "</span>";
+      return '<a class="ao-person" href="leadership.html#' + esc(p.id) + '">' + img + "<b>" + esc(p.name) + "</b><span>" + esc(p.title) + "</span></a>";
+    }).join("");
+    var others = Object.keys(S.areas).filter(function (k) { return k !== key; }).map(function (k) {
+      var o = S.areas[k];
+      return '<a class="ao-other" href="' + esc(o.page) + '"><img src="' + esc(o.photo) + '" alt="" loading="lazy"><span><small>' + esc(o.n) + "</small>" + esc(o.title) + "</span></a>";
+    }).join("");
+    areaEl.innerHTML =
+      '<section class="page-hero ao-hero"><img class="ripple" src="assets/ripple-arcs.svg" alt=""><div class="wrap ao-hero-grid"><div class="inner">' +
+        '<div class="eyebrow page-label">What we do · Area ' + esc(A.n) + "</div><h1>" + esc(A.title) + '</h1><div class="hero-bar"></div><p>' + esc(A.lead) + "</p>" +
+        '<nav class="subnav" aria-label="On this page"><a href="#offer">On offer this year</a><a href="#record">What we did</a><a href="#contacts">Who to talk to</a></nav>' +
+      '</div><img class="ao-hero-img" src="' + esc(A.photo) + '" alt=""></div></section>' +
+      '<section id="offer"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--blue)">' + esc(A.short) + '</div><h2>On offer <strong>this year</strong></h2><p>' + esc(A.intro) + "</p></div>" +
+        '<div class="ao-grid">' + offer + "</div>" + planned +
+        (A.partnerNote ? '<div class="notice ao-notice"><div><b>For employers and organisations</b><p>' + esc(A.partnerNote) + '</p></div><a href="partner.html" class="btn btn-blue">Partner with us</a></div>' : "") +
+      "</div></section>" +
+      '<section id="record" class="alt"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--blue)">' + esc(S.statsYear || "2025/26") + ' track record</div><h2>What we <strong>did last year</strong></h2></div>' +
+        '<div class="stats stats-4 ao-stats">' + record + "</div>" +
+        (projs.length ? '<div class="pc-grid ao-projects">' + projs.map(projCard).join("") + "</div>" : "") +
+        '<p class="ao-more"><a class="link" href="projects.html">See all our projects →</a> &nbsp; <a class="link" href="impact-report.html">Read the Impact Report →</a></p>' +
+      "</div></section>" +
+      (contacts ? '<section id="contacts"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--blue)">Who to talk to</div><h2>The people <strong>behind it</strong></h2><p>These board members lead this area this year. Message us through the buttons above, or find them at the next General Assembly.</p></div><div class="ao-people">' + contacts + "</div></div></section>" : "") +
+      '<section class="alt"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--blue)">Four Areas of Opportunity</div><h2>Explore the <strong>other areas</strong></h2></div><div class="ao-others">' + others + "</div></div></section>";
+    document.title = A.title + " | JCIN UNILAG";
   }
 
   /* ---------- Forms ---------- */
@@ -422,6 +470,15 @@
   });
 
   /* ---------- Contact form: prefill when coming from the Join page ---------- */
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("topic") === "area") {
+    var subjA = document.querySelector('form [name="subject"]');
+    if (subjA && !subjA.value) subjA.value = qs.get("subject") || "";
+    var whoA = document.querySelector('form [name="who"]');
+    if (whoA) whoA.value = "Current member";
+    var msgA = document.querySelector('form [name="message"]');
+    if (msgA && !msgA.value) msgA.placeholder = "Your name, faculty and level, and what you'd like from " + (qs.get("area") || "this programme") + ".";
+  }
   if (/[?&]topic=membership/.test(location.search)) {
     var subj = document.querySelector('form [name="subject"]');
     if (subj && !subj.value) subj.value = "I'd like to join JCIN UNILAG";
