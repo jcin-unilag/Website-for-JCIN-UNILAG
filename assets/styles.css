@@ -819,3 +819,26 @@ img.hs.xl{border-radius:24px}
   .hl-members img{background:var(--surface)}
   .ir-book .page{background:#fff}
 }
+
+/* ===== Past Presidents: horizontal timeline (Leadership page) ===== */
+#past-presidents .wrap{position:relative}
+.pp-controls{position:absolute;right:24px;bottom:4px;display:flex;gap:10px}
+.pp-controls[hidden]{display:none}
+.pp-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--black);font-size:18px;cursor:pointer;transition:background .2s,color .2s}
+.pp-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.pp-rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;padding:8px 0 12px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+.pp-rail::-webkit-scrollbar{display:none}
+.pp-rail.dragging{cursor:grabbing;user-select:none}
+.pp-rail.pp-static{cursor:default;-webkit-mask-image:none;mask-image:none;max-width:var(--max);margin:0 auto;padding-left:24px;padding-right:24px}
+.pp-track{display:flex;width:max-content;position:relative;padding:0 6vw}
+.pp-rail.pp-static .pp-track{padding:0}
+.pp-track::before{content:"";position:absolute;left:0;right:0;top:48px;height:2px;background:linear-gradient(90deg,var(--blue-25),var(--blue),var(--teal),var(--blue-25))}
+.pp-track .pp{all:unset;box-sizing:border-box;width:200px;margin-right:28px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.pp-track .pp-photo{width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px var(--blue-10),0 10px 24px rgba(19,15,45,.18);font-size:28px;margin-bottom:16px;background:var(--blue-10)}
+.pp-track .pp-year{font-size:22px;font-weight:700;color:var(--blue);letter-spacing:-.01em;margin-bottom:4px;min-width:0}
+.pp-track .pp b{display:block;font-size:15.5px;font-weight:600;line-height:1.3;color:inherit}
+.pp-track .pp span{display:block;font-size:13px;color:var(--grey);margin-top:4px;font-style:italic}
+@media (max-width:620px){.pp-controls{position:static;justify-content:flex-start;margin-top:-12px;margin-bottom:8px}.pp-track .pp{width:160px;margin-right:18px}.pp-track .pp-photo{width:84px;height:84px}.pp-track::before{top:42px}}
+@media (prefers-color-scheme: dark){.pp-btn{background:var(--surface);color:var(--text)}}
+.pp-track .pp-photo.hs-empty{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}

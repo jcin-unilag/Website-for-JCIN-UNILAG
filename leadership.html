@@ -69,10 +69,14 @@
     <div class="sec-head">
       <div class="eyebrow" style="color:var(--blue)">Our legacy</div>
       <h2>Past <strong>Presidents</strong></h2>
-      <p>The leaders who built JCIN UNILAG over close to 40 years.<span class="tbc">Full list from Alumni Affairs</span></p>
+      <p>The leaders who built JCIN UNILAG over close to 40 years, newest first.<span class="tbc">Full list from Alumni Affairs</span></p>
     </div>
-    <div class="pp-list" data-render="pastPresidents"></div>
+    <div class="pp-controls" hidden>
+      <button type="button" class="pp-btn" data-pp="-1" aria-label="Earlier presidents">←</button>
+      <button type="button" class="pp-btn" data-pp="1" aria-label="More presidents">→</button>
+    </div>
   </div>
+  <div class="pp-rail" tabindex="0" aria-label="Past Presidents, newest first. Scroll sideways to see more." data-render="pastPresidents"></div>
 </section>
 
 <section>

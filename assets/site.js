@@ -243,12 +243,12 @@
     pastPresidents: function () {
       var list = S.pastPresidents || [];
       if (!list.length) return '<p style="color:var(--grey)">List ' + TBC + "</p>";
-      return list.map(function (p) {
-        var face = p.photo ? '<img class="pp-photo" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '">'
+      return '<div class="pp-track">' + list.map(function (p) {
+        var face = p.photo ? '<img class="pp-photo" src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy" draggable="false">'
                            : '<div class="pp-photo hs-empty" aria-hidden="true">' + initials(p.name) + "</div>";
-        return '<div class="pp">' + face + '<div><div class="pp-year">' + val(p.year) + "</div><b>" + esc(p.name) + "</b>" +
-          (p.theme ? "<span>“" + esc(p.theme) + "”</span>" : "") + "</div></div>";
-      }).join("");
+        return '<div class="pp">' + face + '<div class="pp-year">' + val(p.year) + "</div><b>" + esc(p.name) + "</b>" +
+          (p.theme ? "<span>“" + esc(p.theme) + "”</span>" : "") + "</div>";
+      }).join("") + "</div>";
     },
     socialsList: function () {
       return (S.socials || []).map(function (s) { return linkOr(s.url, s.name); }).filter(Boolean).join(" &nbsp;·&nbsp; ");
@@ -411,6 +411,56 @@
     }).join("");
   }
 
+
+  /* ---------- Past Presidents: left-to-right timeline that glides on its own ---------- */
+  (function () {
+    var rail = document.querySelector(".pp-rail"), track = rail && rail.querySelector(".pp-track");
+    if (!track) return;
+    var controls = document.querySelector(".pp-controls");
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function fits() { return track.scrollWidth <= rail.clientWidth + 4; }
+    if (fits()) { rail.classList.add("pp-static"); return; }
+    if (controls) controls.hidden = false;
+    // repeat the list once so the timeline can loop without a jump
+    var originals = [].slice.call(track.children);
+    originals.forEach(function (n) { var c = n.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); });
+    var loopAt = function () { return track.scrollWidth / 2; };
+    var down = false, startX = 0, startLeft = 0;
+    var paused = false, resumeAt = 0, last = 0, speed = 28, pos = rail.scrollLeft; // speed in pixels per second
+    function tick(t) {
+      if (last && !paused && !still && t > resumeAt && !down) {
+        if (Math.abs(rail.scrollLeft - pos) > 2) pos = rail.scrollLeft; // someone scrolled by hand
+        pos += speed * (t - last) / 1000;
+        if (pos >= loopAt()) pos -= loopAt();
+        rail.scrollLeft = pos;
+      }
+      last = t; requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    function hold(ms) { resumeAt = performance.now() + (ms || 3000); }
+    rail.addEventListener("mouseenter", function () { paused = true; });
+    rail.addEventListener("mouseleave", function () { paused = false; });
+    rail.addEventListener("focusin", function () { paused = true; });
+    rail.addEventListener("focusout", function () { paused = false; });
+    rail.addEventListener("touchstart", function () { hold(4000); }, { passive: true });
+    rail.addEventListener("wheel", function () { hold(3000); }, { passive: true });
+    // drag with a mouse
+    startX = 0; startLeft = 0;
+    rail.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; startX = e.clientX; startLeft = rail.scrollLeft; rail.classList.add("dragging"); });
+    window.addEventListener("pointermove", function (e) { if (!down) return; rail.scrollLeft = startLeft - (e.clientX - startX); });
+    window.addEventListener("pointerup", function () { if (!down) return; down = false; rail.classList.remove("dragging"); hold(2500); });
+    rail.addEventListener("scroll", function () {
+      if (rail.scrollLeft >= loopAt()) rail.scrollLeft -= loopAt();
+      else if (rail.scrollLeft <= 0 && (down || performance.now() < resumeAt)) rail.scrollLeft += loopAt();
+    });
+    if (controls) controls.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pp]"); if (!b) return;
+      var card = track.children[0].getBoundingClientRect().width + 28;
+      if (b.getAttribute("data-pp") === "-1" && rail.scrollLeft < card * 2) rail.scrollLeft += loopAt();
+      rail.scrollBy({ left: Number(b.getAttribute("data-pp")) * card * 2, behavior: "smooth" });
+      hold(4000);
+    });
+  })();
 
   /* Join buttons: application form while recruitment is open, otherwise the WhatsApp waiting list */
   function joinBtn(cls, applyLabel) {
