@@ -56,7 +56,7 @@
   if (header) {
     header.innerHTML =
       '<div class="wrap nav" id="nav">' +
-      '<a href="index.html" class="logo" aria-label="JCI Nigeria UNILAG home"><picture><source srcset="assets/logo-inverted.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="JCI Nigeria UNILAG"></picture></a>' +
+      '<a href="index.html" class="logo" aria-label="JCI Nigeria UNILAG home"><picture><source srcset="assets/logo-inverted.png" media="(prefers-color-scheme: dark) and (pointer: coarse)"><img src="assets/logo.png" alt="JCI Nigeria UNILAG"></picture></a>' +
       "<ul>" +
       nav.map(function (n) {
         var active = n[0] === page || sectionOf[page] === n[0];
