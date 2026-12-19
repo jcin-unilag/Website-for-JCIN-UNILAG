@@ -384,13 +384,16 @@ window.SITE = {
       n: "03", title: "Community Impact", short: "Community Projects",
       photo: "assets/photos/menu-community.jpg",
       lead: "Projects with schools, markets and communities around Lagos that leave something lasting behind.",
-      intro: "JCI's third Area of Opportunity is about solving real problems where we live. Every year our members plan, fund and deliver projects for the campus and the wider community, and every member can join a project team. Here is what's planned this year, how to get involved, and what we delivered last year.",
-      offer: [
-        { name: "Join a project team", when: "All year", text: "Every interested new member is offered a real role on a live project: planning, publicity, logistics, outreach or documentation.", ask: "Joining a project team" },
-        { name: "Volunteer on the day", when: "Per project", text: "Tutor, run a station, speak to students or help on the ground. Volunteers are briefed and trained before each project.", ask: "Volunteering on a project" },
-        { name: "Chair or co-chair a project", when: "Per project", text: "Lead a project from proposal to report, with a past chair on hand to share templates and lessons.", ask: "Chairing a project" },
-        { name: "Propose a project", when: "All year", text: "Seen a need on campus or in your community? Bring the idea and we'll help you shape it.", ask: "Proposing a project" }
-      ],
+      intro: "JCI's third Area of Opportunity is about solving real problems where we live. Every year our members plan, fund and deliver projects for the campus and the wider community. Here is what's planned this year, how members get onto a project, and what we delivered last year.",
+      howTo: {
+        title: "How members get involved",
+        steps: [
+          { name: "Become a member", text: "Project roles are for JCIN UNILAG members. Our next recruitment batch opens around March 2027." },
+          { name: "Watch the members' channels", text: "When a project opens, applications for project teams, chairs and co-chairs go out to members through our WhatsApp groups." },
+          { name: "Apply for a role", text: "Join a project team in planning, publicity, logistics, outreach or documentation, or apply to chair or co-chair a project." },
+          { name: "Execution-day volunteers", text: "Extra volunteers for the day itself are recruited through forms shared on our WhatsApp channels, and briefed before each project." }
+        ]
+      },
       planned: ["Educate A Child", "Her Cycle, Her Health", "Blood & Wellness Drive", "Mental Health Awareness", "Cardio Health Partnership", "Clean the Community", "Matriculation Awareness", "Public Speaking & Spelling Bee"],
       record: [
         { stat: "2,000+", text: "direct beneficiaries across schools, marketplaces and the university community in 2025/26." },

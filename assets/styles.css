@@ -734,3 +734,13 @@ img.hs.xl{border-radius:24px}
 @media (max-width:1000px){.ao-hero-grid{grid-template-columns:1fr}.ao-hero-img{max-width:520px}.ao-grid,.ao-people{grid-template-columns:1fr 1fr}.ao-others{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.ao-grid,.ao-people,.ao-others{grid-template-columns:1fr}.ao-person img,.ao-ini{width:100px;height:100px}}
 .stats.ao-stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.form .opt{font-weight:400;color:var(--grey);font-size:.9em}
+.ao-howto{border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 32px;background:#fff}
+.ao-howto h3{font-size:20px;margin-bottom:18px}
+.ao-howto ol{list-style:none;counter-reset:s;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ao-howto li{counter-increment:s;display:flex;flex-direction:column;gap:6px}
+.ao-howto li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.ao-howto li b{font-size:16px}
+.ao-howto li span{font-size:14.5px;color:var(--grey)}
+@media (max-width:1000px){.ao-howto ol{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.ao-howto ol{grid-template-columns:1fr}}

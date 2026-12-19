@@ -118,16 +118,16 @@
     <form class="form" data-form="partner" novalidate>
       <input type="hidden" name="_subject" value="New partnership enquiry from jcin-unilag.vercel.app">
       <h3>Partnership enquiry</h3>
-      <p class="sub">Fields marked * are required.</p>
+      <p class="sub">We reply within 3 working days.</p>
       <div class="row">
-        <label>Your name *<input name="name" required autocomplete="name"></label>
-        <label>Organisation *<input name="organisation" required autocomplete="organization"></label>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Organisation<input name="organisation" required autocomplete="organization"></label>
       </div>
       <div class="row">
-        <label>Email *<input type="email" name="email" required autocomplete="email"></label>
-        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Phone <span class="opt">(optional)</span><input type="tel" name="phone" autocomplete="tel"></label>
       </div>
-      <label>How would you like to support? *
+      <label>How would you like to support?
         <select name="support_type" required>
           <option value="">Choose one</option>
           <option>Funding / sponsorship</option>
@@ -139,7 +139,7 @@
           <option>Not sure yet</option>
         </select>
       </label>
-      <label>Message *<textarea name="message" required placeholder="What would you like to do together?"></textarea></label>
+      <label>Message<textarea name="message" required placeholder="What would you like to do together?"></textarea></label>
       <label class="consent"><input type="checkbox" name="consent" required> I agree that JCIN UNILAG may use these details to respond to my enquiry. We don't share them with anyone else.</label>
       <button type="submit" class="btn btn-blue">Send enquiry</button>
       <div class="form-status" role="status"></div>
