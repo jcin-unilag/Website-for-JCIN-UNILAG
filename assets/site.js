@@ -150,7 +150,7 @@
           : (e.date ? esc(e.date) : "Date") + (e.dateConfirmed ? "" : " · " + TBC);
         var b = e.button || {};
         var button = b.url
-          ? '<a href="' + esc(b.url) + '" class="btn btn-blue">' + esc(b.label) + "</a>"
+          ? '<a href="' + esc(b.url) + '" class="btn btn-blue"' + (/^https?:/.test(b.url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(b.label) + "</a>"
           : (LIVE ? "" : '<span class="btn btn-blue" style="opacity:.55;cursor:default">' + esc(b.label || "Details") + "</span>");
         if (e.past) date = '<span class="ev-tag">Recap</span> Held ' + esc(e.date);
         return '<article class="ev' + (e.past ? " past" : "") + '"' + (e.id ? ' id="' + esc(e.id) + '"' : "") + '>' + img + '<div class="body"><div class="date">' + date + "</div><h3>" + esc(e.title) +
@@ -205,17 +205,11 @@
     inductionDate: function () { return val((S.recruitment || {}).inductionDate); },
     nextWindow: function () { return val((S.recruitment || {}).nextWindow); },
     dues: function () { return val((S.recruitment || {}).dues); },
-    applyButton: function () {
-      var r = S.recruitment || {}, u = (S.links || {}).application;
-      if (!r.isOpen) return '<span class="btn btn-white" style="opacity:.7;cursor:default">Recruitment opens soon</span>';
-      return u ? '<a href="' + esc(u) + '" class="btn btn-white">Apply to join</a>'
-               : '<a href="contact.html?topic=membership" class="btn btn-white">Register your interest</a>';
-    },
-    applyButtonBlue: function () {
-      var r = S.recruitment || {}, u = (S.links || {}).application;
-      if (!r.isOpen) return '<span class="btn btn-blue" style="opacity:.6;cursor:default">Recruitment opens soon</span>';
-      return u ? '<a href="' + esc(u) + '" class="btn btn-blue">Apply now</a>'
-               : '<a href="contact.html?topic=membership" class="btn btn-blue">Register your interest</a>';
+    applyButton: function () { return joinBtn("btn-white", "Apply to join"); },
+    applyButtonBlue: function () { return joinBtn("btn-blue", "Apply now"); },
+    waitlistLink: function () {
+      var w = (S.links || {}).waitlist;
+      return w ? '<a href="' + esc(w) + '" class="link" target="_blank" rel="noopener">Join the WhatsApp group for the next batch</a>' : '<a href="contact.html?topic=membership" class="link">Register your interest</a>';
     },
     email: function () {
       var e = (S.contact || {}).email;
@@ -393,6 +387,14 @@
     }).join("");
   }
 
+
+  /* Join buttons: application form while recruitment is open, otherwise the WhatsApp waiting list */
+  function joinBtn(cls, applyLabel) {
+    var r = S.recruitment || {}, L = S.links || {};
+    if (r.isOpen && L.application) return '<a href="' + esc(L.application) + '" class="btn ' + cls + '">' + applyLabel + "</a>";
+    if (L.waitlist) return '<a href="' + esc(L.waitlist) + '" class="btn ' + cls + '" target="_blank" rel="noopener">Join the waiting list</a>';
+    return '<a href="contact.html?topic=membership" class="btn ' + cls + '">Register your interest</a>';
+  }
 
   /* ---------- Area of Opportunity pages ---------- */
   var areaEl = document.getElementById("area-page");

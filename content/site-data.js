@@ -42,7 +42,8 @@ window.SITE = {
     jci: "https://jci.cc/",
     jciNigeria: "",                              // JCI Nigeria website
     impactReport: "assets/report/JCIN-UNILAG-Impact-Report-2025-26.pdf", // the designed 2025/26 Impact Report (public edition PDF); shows "Read the full report" on impact-report.html
-    application: ""                              // Google Form for membership applications
+    application: "",                             // Google Form for membership applications (used when recruitment.isOpen is true)
+    waitlist: "https://chat.whatsapp.com/ImQ5qB3rJD5EXRO6BMvyZO"  // WhatsApp group for people interested in the next recruitment batch
   },
 
   /* ---------- MENU PHOTOS (the pictures in the hover menus) ----------
@@ -64,7 +65,7 @@ window.SITE = {
 
   /* ---------- RECRUITMENT (Join page) ---------- */
   recruitment: {
-    isOpen: true,                                // true = show "Apply now"; false = show "Opens soon"
+    isOpen: false,                               // true + an application link = "Apply now"; otherwise buttons go to the WhatsApp waiting list
     window: "First batch closed",                 // e.g. "1 – 20 December 2026" or "Open now"
     inductionDate: "Thursday, 17 December 2026", // e.g. "Saturday, 13 December 2026"
     nextWindow: "around March 2027",             // when the next batch opens
@@ -90,9 +91,9 @@ window.SITE = {
       date: "Thursday, 17 December 2026",
       dateConfirmed: true,
       past: true,                                  // past events show as a recap, after upcoming ones
-      description: "Our first batch of 2026/27 members took the oath and officially joined JCIN UNILAG. Photos and highlights from the day are coming soon.",
-      image: "",                                   // add a photo from the day, e.g. "assets/photos/ga-induction-2026.jpg"
-      button: { label: "See the highlights", url: "" },
+      description: "Our first batch of 2026/27 members took the oath and officially joined JCIN UNILAG. Meet our new members in the photo album.",
+      image: "assets/photos/ga-induction-2026.jpg",
+      button: { label: "See the photos", url: "https://photos.app.goo.gl/mSpnz1TXvaTqqS9eA" },
       tone: "teal"
     },
     {
@@ -206,7 +207,8 @@ window.SITE = {
             { name: "Treasury", description: "Books of account, dues, disbursements and financial reports.", director: "treasurer", team: [], solo: true },
             { name: "Special Duties", description: "Protocol, Contingencies, Ad Hoc, Venues, General Assembly.", director: "special-duties", team: [] },
             { name: "Anniversary and Convention Committee", description: "Plans and delivers the Anniversary and Convention, marking the 40th Anniversary this year.", director: "anniv", team: [] },
-            { name: "Executive Assistant", description: "Administrative support to the President, and liaison with directors, members and stakeholders.", director: "ea", team: [], solo: true }
+            { name: "Executive Assistant", description: "Administrative support to the President, and liaison with directors, members and stakeholders.", director: "ea", team: [], solo: true },
+            { name: "Alumni Affairs", description: "Inform, Interaction, Database, Engage. Now under the Office of the President.", director: "alumni", team: [] }
           ]
         },
         {
@@ -218,7 +220,6 @@ window.SITE = {
             { name: "Programs and Projects 2", description: "External Invitations, Trainings, Non-LO Events.", director: "pp2", team: [] },
             { name: "Sponsorship and Partnership", description: "Sponsorship, Partnership, Funds.", director: "sp", team: [] },
             { name: "Awards and Documentation", description: "Issuing Awards, Award Filing, Documentation.", director: "ad", team: [] },
-            { name: "Alumni Affairs", description: "Inform, Interaction, Database, Engage.", director: "alumni", team: [] },
             { name: "Sport Committee", description: "Sporting activities, inter-LO fixtures, equipment and venues.", director: "sports", team: [] },
             { name: "Vice Presidents", description: "The EVP supervises the activities of the other Vice Presidents. Their directorates are listed in offices 03 and 04.", director: "vp-ib", leadLabel: "Vice President", team: [{ name: "Simisola Naomi Babatunde", role: "Vice President (International and Community)", label: "Vice President" }], solo: true }
           ]
@@ -393,7 +394,7 @@ window.SITE = {
         { stat: "100+", text: "volunteers mobilised across the year's projects." }
       ],
       projects: ["Educate A Child", "Clean the Community", "Her Cycle, Her Health", "Blood and Wellness Drive", "Mental Health Awareness", "Matriculation Awareness"],
-      contacts: ["vp-ic", "pp1", "pp2"]
+      contacts: ["evp", "pp1", "pp2"]
     },
     international: {
       page: "international-cooperation.html",
