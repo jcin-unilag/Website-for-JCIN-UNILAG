@@ -85,6 +85,7 @@ window.SITE = {
      Put the soonest event first. Remove events once they've passed. */
   events: [
     {
+      id: "ga-induction-2026",                     // link target, e.g. events.html#ga-induction-2026
       title: "General Assembly & Induction: Highlights",
       date: "Thursday, 17 December 2026",
       dateConfirmed: true,
@@ -95,6 +96,7 @@ window.SITE = {
       tone: "teal"
     },
     {
+      id: "convention",
       title: "Convention & Investiture 2027",
       date: "",
       dateConfirmed: false,
@@ -104,6 +106,7 @@ window.SITE = {
       tone: "dark"
     },
     {
+      id: "impact-summit",
       title: "IMPACT Summit",
       date: "January 2027",
       dateConfirmed: false,

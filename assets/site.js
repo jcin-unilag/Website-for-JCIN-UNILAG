@@ -40,11 +40,11 @@
       { t: "Our Impact", img: "impact", links: [["Impact Report 2025/26", "impact-report.html"], ["Projects & Impact", "projects.html"], ["Member Stories", "join.html#stories"]] }
     ]],
     ["projects", "What We Do", "projects.html", [
-      { t: "Individual Development", img: "individual", links: [["Trainings & Mentorship", "about.html#areas"]] },
-      { t: "Business & Entrepreneurship", img: "business", links: [["Career Clinics & Internships", "about.html#areas"]] },
+      { t: "Individual Development", img: "individual", links: [["Trainings & Mentorship", "about.html#individual"]] },
+      { t: "Business & Entrepreneurship", img: "business", links: [["Career Clinics & Internships", "about.html#business"]] },
       { t: "Community Impact", img: "community", links: [["Our Projects", "projects.html"]] },
-      { t: "International Cooperation", img: "international", links: [["Conventions & Competitions", "about.html#areas"]] },
-      { t: "Meetings & Events", img: "events", links: [["Upcoming Events", "events.html"], ["Convention & Investiture", "events.html"], ["IMPACT Summit", "events.html"]] }
+      { t: "International Cooperation", img: "international", links: [["Conventions & Competitions", "about.html#international"]] },
+      { t: "Meetings & Events", img: "events", links: [["Upcoming Events", "events.html#upcoming"], ["Convention & Investiture", "events.html#convention"], ["IMPACT Summit", "events.html#impact-summit"]] }
     ]],
     ["join", "Join", "join.html"],
     ["partner", "Partners", "partner.html"],
@@ -153,7 +153,7 @@
           ? '<a href="' + esc(b.url) + '" class="btn btn-blue">' + esc(b.label) + "</a>"
           : (LIVE ? "" : '<span class="btn btn-blue" style="opacity:.55;cursor:default">' + esc(b.label || "Details") + "</span>");
         if (e.past) date = '<span class="ev-tag">Recap</span> Held ' + esc(e.date);
-        return '<article class="ev' + (e.past ? " past" : "") + '">' + img + '<div class="body"><div class="date">' + date + "</div><h3>" + esc(e.title) +
+        return '<article class="ev' + (e.past ? " past" : "") + '"' + (e.id ? ' id="' + esc(e.id) + '"' : "") + '>' + img + '<div class="body"><div class="date">' + date + "</div><h3>" + esc(e.title) +
           "</h3><p>" + esc(e.description) + "</p>" + button + "</div></article>";
       }).join("");
     },

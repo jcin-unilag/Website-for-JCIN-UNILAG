@@ -109,6 +109,9 @@
   .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
   .area{border-radius:var(--radius);color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
   .area:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(19,15,45,.18)}
+  .area,.ev,#upcoming,#areas{scroll-margin-top:100px}
+  .area:target,.ev:target{box-shadow:0 0 0 4px var(--yellow),0 14px 30px rgba(19,15,45,.18)}
+  .area-link{display:inline-block;margin-top:14px;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
   .area-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
   .area:hover .area-img{transform:scale(1.04)}
   .area-body{padding:24px 24px 28px;flex:1;position:relative;z-index:1}
