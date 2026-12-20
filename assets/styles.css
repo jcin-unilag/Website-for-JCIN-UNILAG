@@ -791,3 +791,31 @@ img.hs.xl{border-radius:24px}
   .nav > ul > li > a{color:#fff}
   .nav.open > ul > li > a{color:var(--black)}
 }
+
+/* ===== Induction flyers (events.html #ga-highlights) ===== */
+.hl-excel{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:56px;align-items:center;margin-top:72px}
+.fl{display:block;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(19,15,45,.16);transition:transform .25s,box-shadow .25s;cursor:zoom-in;background:var(--blue)}
+.fl:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(19,15,45,.22)}
+.fl img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hl-awards{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.hl-awards li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:14px 18px}
+.hl-awards span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.hl-awards b{font-size:19px;font-weight:600}
+.hl-block{margin-top:72px}
+.hl-row-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.fl-ctrl{display:flex;gap:10px;flex:none}
+.fl-row{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*20px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.fl-row .fl{scroll-snap-align:start}
+.fl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:20px}
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;margin:0}
+.lb::backdrop{background:rgba(8,6,20,.9)}
+.lb[open]{display:flex;align-items:center;justify-content:center}
+.lb img{max-width:min(92vw,720px);max-height:86vh;max-height:86dvh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-x,.lb-nav{position:fixed;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-x{top:18px;right:18px;width:44px;height:44px;font-size:18px}
+.lb-nav{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:30px;line-height:1}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-x:hover,.lb-nav:hover{background:var(--blue)}
+.lb-count{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#D8D6E6;font-size:14px;margin:0}
+@media (max-width:1000px){.fl-row{grid-auto-columns:calc((100% - 2*16px)/2.6);gap:16px}.hl-excel{grid-template-columns:minmax(0,320px) 1fr;gap:36px}}
+@media (max-width:620px){.hl-excel{grid-template-columns:1fr}.hl-excel .fl{max-width:420px}.fl-row{grid-auto-columns:78%}.fl-ctrl{display:none}.fl-pair{grid-template-columns:1fr 1fr;gap:12px}.lb-nav{width:42px;height:42px;font-size:24px}.lb-prev{left:8px}.lb-next{right:8px}}

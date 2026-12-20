@@ -462,6 +462,35 @@
     });
   })();
 
+  /* ---------- Flyer rows + full-size viewer (events page) ---------- */
+  (function () {
+    document.querySelectorAll("[data-scroll]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var row = b.closest(".hl-block").querySelector(".fl-row");
+        row.scrollBy({ left: Number(b.getAttribute("data-scroll")) * row.clientWidth * 0.8, behavior: "smooth" });
+      });
+    });
+    var lb = document.getElementById("lightbox");
+    var links = [].slice.call(document.querySelectorAll("[data-lb]"));
+    if (!lb || !links.length || typeof lb.showModal !== "function") return;
+    var img = lb.querySelector("img"), count = lb.querySelector(".lb-count"), i = 0;
+    function show(n) {
+      i = (n + links.length) % links.length;
+      img.src = links[i].getAttribute("href");
+      img.alt = links[i].querySelector("img").alt;
+      count.textContent = (i + 1) + " / " + links.length;
+    }
+    links.forEach(function (a, n) { a.addEventListener("click", function (e) { e.preventDefault(); show(n); lb.showModal(); }); });
+    lb.addEventListener("click", function (e) {
+      if (e.target === lb || e.target.closest("[data-lb-close]")) lb.close();
+      var st = e.target.closest("[data-lb-step]"); if (st) show(i + Number(st.getAttribute("data-lb-step")));
+    });
+    lb.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+    var x0 = null;
+    lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  })();
+
   /* Join buttons: application form while recruitment is open, otherwise the WhatsApp waiting list */
   function joinBtn(cls, applyLabel) {
     var r = S.recruitment || {}, L = S.links || {};
