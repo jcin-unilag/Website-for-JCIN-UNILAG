@@ -123,7 +123,7 @@
   /* ---------- Renderers: any element with data-render="name" ---------- */
   function initials(n) {
     if (!n) return "?";
-    var parts = n.trim().split(/\s+/);
+    var parts = n.replace(/^JCI \(Sen\)\s+/, "").trim().split(/\s+/);
     return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
   }
   /* Round headshots use a face-centred square version of each board photo

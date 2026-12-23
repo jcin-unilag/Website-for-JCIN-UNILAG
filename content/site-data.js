@@ -257,7 +257,7 @@ window.SITE = {
       themeLine: "Retention · Empowerment · Awareness · Collaboration · Home",
       archived: true,      // past board: photos and titles only, no organisational structure
       people: [
-        { id: "president", name: "Korede Ibukunoluwa David-Oluwole", title: "President", photo: "assets/board/2025/korede-ibukunoluwa-david-oluwole.jpg", linkedin: "" },
+        { id: "president", name: "Ibukunoluwa Korede David-Oluwole", title: "President", photo: "assets/board/2025/korede-ibukunoluwa-david-oluwole.jpg", linkedin: "" },
         { id: "ipp", name: "Isaac Temitope Ajenifuja", title: "Immediate Past President", photo: "assets/board/2025/isaac-temitope-ajenifuja.jpg", linkedin: "" },
         { id: "evp", name: "Oyinkansola Oyindamola Afolabi", title: "Executive Vice President", photo: "assets/board/2025/oyinkansola-oyindamola-afolabi.jpg", linkedin: "" },
         { id: "vp-ib", name: "Cynthia Adeagbo Ajagunna", title: "Vice President (Individual and Business)", photo: "assets/board/2025/cynthia-adeagbo-ajagunna.jpg", linkedin: "" },
@@ -452,9 +452,46 @@ window.SITE = {
   /* ---------- PAST PRESIDENTS (Leadership page) ----------
      Newest first. Alumni Affairs to complete the full list. */
   pastPresidents: [
-    { name: "Ibukunoluwa David-Oluwole", year: "2025/26", theme: "", photo: "assets/past/ibukunoluwa-david-oluwole.jpg" },
-    { name: "Isaac Temitope Ajenifuja", year: "2024/25", theme: "", photo: "assets/past/isaac-ajenifuja.jpg" },
-    { name: "Baiyewunmi Olalekan", year: "2014", theme: "" }
+    // Newest first. To add a photo: save a square one in assets/past/ and add  photo: "assets/past/file-name.jpg"
+    { name: "Ibukunoluwa Korede David-Oluwole", year: "2025", photo: "assets/past/ibukunoluwa-david-oluwole.jpg" },
+    { name: "Isaac Temitope Ajenifuja", year: "2024", photo: "assets/past/isaac-ajenifuja.jpg" },
+    { name: "Risqat Yosola Fijabi", year: "2023" },
+    { name: "Taiwo Emmanuel", year: "2022" },
+    { name: "Gbolabo Femi-Jolayemi", year: "2020/21", photo: "assets/past/gbolabo-femi-jolayemi.jpg" },
+    { name: "Olamide Ogunfiditimi", year: "2019", photo: "assets/past/olamide-ogunfiditimi.jpg" },
+    { name: "Oladipupo Oyekanmi", year: "2018" },
+    { name: "Dennis Akinyelure", year: "2016/17" },
+    { name: "Taiwo Oladele Adeshola", year: "2015" },
+    { name: "Ọlálékan Baiyewunmi", year: "2014", photo: "assets/past/olalekan-baiyewunmi.jpg" },
+    { name: "David Ekugum", year: "2013", photo: "assets/past/david-ekugum.jpg" },
+    { name: "Ibhadighi Ogudo Abosede", year: "2012" },
+    { name: "Ajibade Temitayo", year: "2011", photo: "assets/past/ajibade-temitayo.jpg" },
+    { name: "Alli Oladipupo", year: "2010" },
+    { name: "Adenike Balogun", year: "2009", photo: "assets/past/adenike-balogun.jpg" },
+    { name: "Earnest Victor", year: "2008", photo: "assets/past/earnest-victor.jpg" },
+    { name: "Olatunji Fisayo", year: "2007" },
+    { name: "Ogunbola Oladapo", year: "2006" },
+    { name: "Obomeghie Abdulrahman", year: "2005" },
+    { name: "Onuvughe Aghogho", year: "2004", photo: "assets/past/onuvughe-aghogho.jpg" },
+    { name: "Chidi Onyeabo", year: "2003", photo: "assets/past/chidi-onyeabo.jpg" },
+    { name: "Olarenjawju Oluwarotimi", year: "2002" },
+    { name: "Babatunde Majekodunmi", year: "2000/01" },
+    { name: "JCI (Sen) Adeolu Adeniyi", year: "1999" },
+    { name: "Bolarinwa Lawal", year: "1998" },
+    { name: "Ganiyu Tiamiyu", year: "1997" },
+    { name: "Ayodele Sulaimon", year: "1996" },
+    { name: "Adebisi Adedamola", year: "1996" },
+    { name: "Olumide Jones", year: "1995" },
+    { name: "Gbenga T. Idowu", year: "1994", photo: "assets/past/gbenga-idowu.jpg" },
+    { name: "JCI (Sen) Kunbi Wuraola", year: "1993", photo: "assets/past/kunbi-wuraola.jpg" },
+    { name: "Abimbola Odunsi", year: "1992" },
+    { name: "Olayemi Balogun", year: "1991" },
+    { name: "Olaniyi Vera-Cruz", year: "1990" },
+    { name: "Shade Adesanya", year: "1989" },
+    { name: "Paschal Madu", year: "1988", photo: "assets/past/paschal-madu.jpg" },
+    { name: "Segun Adebo", year: "1987" },
+    { name: "Lanre Rotimi", year: "1986" },
+    { name: "Lamikanra Dejo", year: "1985", photo: "assets/past/lamikanra-dejo.jpg" }
   ],
 
   /* ---------- HISTORY (About page) ----------
